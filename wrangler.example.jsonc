@@ -1,0 +1,16 @@
+{
+  "name": "personal-portfolio",
+  "main": "worker.js",
+  "compatibility_date": "2026-03-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "assets"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "portfolio-db",
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    }
+  ]
+}

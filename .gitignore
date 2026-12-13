@@ -1,0 +1,21 @@
+.wrangler/
+node_modules/
+.dev.vars*
+.env*
+private-config.js
+wrangler.jsonc
+wrangler.toml
+wrangler.json
+*.pem
+*.key
+*.log
+*.sqlite*
+*.tar
+*.zip
+.DS_Store
+Thumbs.db
+check.png
+# Unused originals of the three optimized project previews
+/assets/movie.png
+/assets/youtube.png
+/assets/workflow.png

@@ -1,0 +1,12 @@
+{
+  "name": "ronak-personal-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup": "node setup.mjs && wrangler d1 execute DB --config wrangler.jsonc --local --file schema.sql",
+    "dev": "wrangler dev --config wrangler.jsonc --local"
+  },
+  "devDependencies": {
+    "wrangler": "4.92.0"
+  }
+}

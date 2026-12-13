@@ -1,0 +1,133 @@
+#work .project-cover {
+  position: relative;
+  isolation: isolate;
+  background-color: #101114;
+}
+#work .project-cover:has(img[src$='workflow.webp']) {
+  background-color: #191919;
+}
+#work .project-cover .pm-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+  transform: none;
+  transition: transform 0.7s var(--ease);
+}
+@media (hover: hover) {
+  #work .card:hover .project-cover .pm-overlay,
+  #work .card:hover .project-cover img {
+    transform: scale(1.012);
+  }
+}
+.pm-scan {
+  animation: pm-scan 4.2s linear infinite;
+}
+.pm-ping {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pm-ping 4.2s ease-out infinite;
+}
+.pm-cue {
+  animation: pm-cue 4.2s ease infinite;
+}
+@keyframes pm-scan {
+  0% {
+    transform: translateX(0);
+  }
+  84%,
+  100% {
+    transform: translateX(805px);
+  }
+}
+@keyframes pm-ping {
+  0%,
+  12% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  17% {
+    opacity: 1;
+  }
+  40%,
+  100% {
+    opacity: 0;
+    transform: scale(2.25);
+  }
+}
+@keyframes pm-cue {
+  0%,
+  62%,
+  97%,
+  100% {
+    opacity: 0;
+  }
+  75% {
+    opacity: 0.95;
+  }
+}
+.pm-recommend {
+  animation: pm-recommend 8.8s var(--ease) infinite;
+}
+@keyframes pm-recommend {
+  0%,
+  10%,
+  100% {
+    transform: translateX(0);
+  }
+  16%,
+  26%,
+  83%,
+  94% {
+    transform: translateX(288px);
+  }
+  32%,
+  42%,
+  67%,
+  77% {
+    transform: translateX(576px);
+  }
+  48%,
+  61% {
+    transform: translateX(863px);
+  }
+}
+.pm-signal {
+  stroke-dasharray: 20 800;
+  animation: pm-signal 5.2s linear infinite;
+}
+@keyframes pm-signal {
+  0% {
+    stroke-dashoffset: 30;
+  }
+  90%,
+  100% {
+    stroke-dashoffset: -676;
+  }
+}
+.pm-node {
+  opacity: 0;
+  animation: pm-node 5.2s ease-in-out var(--arrival) infinite;
+}
+@keyframes pm-node {
+  0%,
+  19%,
+  100% {
+    opacity: 0;
+  }
+  5% {
+    opacity: 0.9;
+  }
+}
+#work .project-cover:not(.pm-active) .pm-overlay * {
+  animation-play-state: paused;
+}
+html[data-motion='off'] #work .pm-overlay {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion='on']) #work .pm-overlay {
+    display: none;
+  }
+}

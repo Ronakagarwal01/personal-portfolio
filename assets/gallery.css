@@ -1,0 +1,306 @@
+/* The certificate viewer sits in the browser's top layer. */
+html:has(.cv-dialog[open]) {
+  overflow: hidden;
+}
+.cv-dialog {
+  --cv-gutter: clamp(16px, 2.2vw, 28px);
+  width: min(1050px, 94vw);
+  height: min(94vh, 970px);
+  height: min(94dvh, 970px);
+  max-height: none;
+  max-width: none;
+  margin: auto;
+  padding: 0;
+  color: #171715;
+  background: #f8f7f2;
+  border: 0;
+  border-radius: 22px;
+  box-shadow: 0 20px 90px #17171540;
+  overscroll-behavior: contain;
+}
+.cv-dialog::backdrop {
+  background: #171715bd;
+  backdrop-filter: blur(6px);
+}
+.cv-layout {
+  display: grid;
+  height: 100%;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas: 'top top' 'stage stage' 'text controls';
+}
+.cv-toolbar,
+.cv-controls,
+.cv-controls a,
+.cv-dialog button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cv-toolbar {
+  grid-area: top;
+  position: relative;
+  padding: 9px var(--cv-gutter);
+}
+.cv-toolbar::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--orange);
+  transform-origin: left;
+  transform: scaleX(var(--cv-progress));
+}
+.cv-label,
+.cv-position {
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1.4;
+}
+.cv-label {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.cv-position {
+  font-variant-numeric: tabular-nums;
+  color: #55554f;
+}
+.cv-position::before {
+  display: inline-block;
+  content: '';
+  width: 24px;
+  height: 2px;
+  margin: 0 10px 4px 0;
+  background: #ef4826;
+}
+.cv-dialog button,
+.cv-controls a {
+  width: auto;
+  min-width: 44px;
+  height: 44px;
+  padding: 0;
+  margin: 0;
+  justify-content: center;
+  border-radius: 999px;
+  background: transparent;
+  border: 1px solid #cccac3;
+  color: #171715;
+}
+.cv-dialog button[hidden] {
+  display: none;
+}
+.cv-dialog :is(.cv-zoom, .cv-close) {
+  border-color: transparent;
+}
+.cv-dialog .cv-zoom {
+  margin-left: auto;
+  position: relative;
+}
+.cv-zoom:disabled {
+  opacity: 0.4;
+}
+.cv-zoom:before {
+  content: '';
+  position: absolute;
+  width: 1.5px;
+  height: 7px;
+  background: currentColor;
+  border-radius: 3px;
+  translate: -1.25px -1.25px;
+}
+.cv-toolbar:has(+ .cv-magnified) .cv-zoom {
+  color: var(--rust);
+  background: #ffebe2;
+}
+.cv-toolbar:has(+ .cv-magnified) .cv-zoom:before {
+  display: none;
+}
+.cv-dialog svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.7;
+}
+.cv-stage {
+  grid-area: stage;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(#a9a39238 0.75px, transparent 0.9px) center / 10px 10px,
+    #eeede6;
+  padding: clamp(10px, 2vh, 22px);
+  touch-action: pan-y pinch-zoom;
+  overflow: clip;
+  user-select: none;
+  cursor: zoom-in;
+  text-align: center;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+}
+.cv-stage:focus-visible {
+  outline-offset: -3px;
+}
+.cv-magnified {
+  touch-action: pinch-zoom;
+  cursor: grab;
+}
+.cv-dragging {
+  cursor: grabbing;
+}
+.cv-stage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  filter: drop-shadow(0 4px 7px #1717151c);
+  pointer-events: none;
+  opacity: 0;
+}
+.cv-stage .cv-ready {
+  opacity: 1;
+}
+.cv-details {
+  grid-area: text;
+  padding: 19px var(--cv-gutter);
+  align-self: center;
+}
+.cv-details h2 {
+  margin: 0;
+  font-size: clamp(17px, 2vw, 21px);
+  letter-spacing: -0.025em;
+  line-height: 1.24;
+}
+.cv-details p {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 1.48;
+  color: #545450;
+}
+.cv-controls {
+  grid-area: controls;
+  padding-right: var(--cv-gutter);
+}
+.cv-controls a {
+  font-size: 14px;
+  padding: 0 15px;
+  gap: 6px;
+  background: #171715;
+  color: #fff;
+  border: 0;
+}
+.cv-controls a svg {
+  width: 16px;
+  height: 16px;
+}
+.cv-dialog :is(a, button):focus-visible {
+  outline: 2px solid #b43812;
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .cv-dialog button:hover {
+    background: #171715;
+    color: #fff;
+    border-color: #171715;
+  }
+  .cv-controls a:hover {
+    background: #b53718;
+    color: #fff;
+  }
+}
+@media (max-width: 710px) {
+  .cv-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    grid-template-areas: 'top' 'stage' 'text' 'controls';
+  }
+  .cv-toolbar {
+    padding-block: 5px;
+    gap: 6px;
+  }
+  .cv-details {
+    padding-block: 14px;
+  }
+  .cv-controls {
+    padding: 0 var(--cv-gutter) 16px;
+  }
+  .cv-controls a {
+    margin-right: auto;
+  }
+  .cv-dialog {
+    border-radius: 16px;
+  }
+}
+@media (max-width: 380px), (max-height: 540px) {
+  .cv-toolbar {
+    gap: 5px;
+    padding-inline: 12px;
+  }
+  .cv-label,
+  .cv-position {
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .cv-position::before {
+    width: 12px;
+    margin-right: 5px;
+  }
+  .cv-details {
+    max-height: 34dvh;
+    overflow: auto;
+  }
+}
+@media (max-height: 540px) and (min-width: 560px) {
+  .cv-layout {
+    grid-template-columns: minmax(0, 1fr) clamp(264px, 38vw, 420px);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas: 'stage top' 'stage text' 'stage controls';
+  }
+  .cv-toolbar {
+    padding-block: 5px;
+  }
+  .cv-details {
+    overflow: auto;
+    max-height: 100%;
+    padding-block: 0;
+  }
+  .cv-controls {
+    padding: 12px var(--cv-gutter);
+    gap: 6px;
+  }
+  .cv-controls a {
+    margin-right: auto;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion='off']) .cv-dialog[open] {
+    animation: cv-open 0.32s var(--ease);
+  }
+  html:not([data-motion='off']) .cv-stage .cv-ready {
+    animation: cv-slide 0.36s var(--ease);
+  }
+  html:not([data-motion='off']) .cv-stage:not(.cv-dragging) img {
+    transition: transform 0.32s var(--ease);
+  }
+  html:not([data-motion='off']) .cv-toolbar::after {
+    transition: transform 0.36s var(--ease);
+  }
+  @keyframes cv-open {
+    from {
+      opacity: 0.15;
+      transform: translateY(10px) scale(0.98);
+    }
+  }
+  @keyframes cv-slide {
+    from {
+      opacity: 0.2;
+      translate: calc(var(--cv-direction) * min(7vw, 80px)) 0;
+      scale: 0.975;
+    }
+  }
+}
