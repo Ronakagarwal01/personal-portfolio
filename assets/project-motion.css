@@ -21,6 +21,39 @@
     transform: scale(1.012);
   }
 }
+.pm-prices {
+  stroke-dasharray: 0.13 1.2;
+  animation: pm-prices 5s linear infinite;
+}
+.pm-estimate {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pm-estimate 5s ease-out infinite;
+}
+@keyframes pm-prices {
+  from {
+    stroke-dashoffset: 0.14;
+  }
+  76%,
+  to {
+    stroke-dashoffset: -1.05;
+  }
+}
+@keyframes pm-estimate {
+  0%,
+  66% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  70% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
 .pm-scan {
   animation: pm-scan 4.2s linear infinite;
 }

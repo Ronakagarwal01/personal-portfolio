@@ -10,6 +10,7 @@ I built this site to share my AI projects, internship experience and hackathon w
 
 | Project | What it does |
 | --- | --- |
+| [House Price Prediction](https://github.com/Ronakagarwal01/House-Price-Prediction) | Estimates sale prices using linear regression on property features such as lot size, year built and condition. |
 | [YouTube RAG Assistant](https://github.com/Ronakagarwal01/Youtube_Rag_Assistant) | Answers questions using relevant passages from video transcripts. |
 | [Movie Recommendation System](https://github.com/Ronakagarwal01/Movie-recommender-system) | Compares movie features using cosine similarity and displays matching posters. |
 | [n8n Feedback Automation](https://github.com/Ronakagarwal01/N8N_first_workflow_google_sheet) | Processes customer feedback, assigns discounts and records results in Google Sheets. |

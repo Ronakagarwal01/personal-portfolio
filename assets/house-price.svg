@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1152" height="648" viewBox="0 0 1152 648">
+  <title>House Price Prediction</title>
+  <desc>Median recorded sale price by construction decade, from the 1900s through the 2000s.</desc>
+  <defs>
+    <radialGradient id="sky" cx=".26" cy=".45" r=".65">
+      <stop stop-color="#144758"/><stop offset="1" stop-color="#0c151e"/>
+    </radialGradient>
+    <linearGradient id="roof" x1="0" x2=".9" y1="0" y2=".65">
+      <stop stop-color="#467488"/><stop offset=".65" stop-color="#20374c"/><stop offset="1" stop-color="#172737"/>
+    </linearGradient>
+    <linearGradient id="front" x1="0" y1=".5" x2="1" y2="0">
+      <stop stop-color="#779eac"/><stop offset="1" stop-color="#cbe5e2"/>
+    </linearGradient>
+    <linearGradient id="window" x1=".5" y1="0" x2=".5" y2="1">
+      <stop stop-color="#fff4ba"/><stop offset=".4" stop-color="#ffbe68"/><stop offset="1" stop-color="#e97a3c"/>
+    </linearGradient>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#5be7c8" stop-opacity=".42"/><stop offset="1" stop-color="#5be7c8" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="76" height="34" patternUnits="userSpaceOnUse">
+      <path d="M0 0L76 34M0 34L76 0" fill="none" stroke="#96d7d9" opacity=".12"/>
+    </pattern>
+    <pattern id="siding" width="10" height="11" patternUnits="userSpaceOnUse">
+      <path d="M0 10.5H10" stroke="#12273f" stroke-opacity=".18"/>
+    </pattern>
+    <pattern id="metal" width="21" height="40" patternUnits="userSpaceOnUse" patternTransform="skewX(38)">
+      <path d="M2 0V40" stroke="#8ec2ca" stroke-width="1.8" stroke-opacity=".32"/>
+    </pattern>
+    <g id="glass">
+      <rect width="60" height="59" fill="url(#window)" stroke="#132636" stroke-width="7"/>
+      <path d="M30 0V59M0 24H60" stroke="#193049" stroke-width="3.8"/>
+      <path d="M-6 64H67" stroke="#c7dfda" stroke-width="5"/>
+    </g>
+    <g id="fir">
+      <ellipse cx="4" cy="0" rx="30" ry="11" fill="#051c27" opacity=".6"/>
+      <path d="M0 -50V0" stroke="#9f6a48" stroke-width="8"/>
+      <path d="M0 -115L-33 -27L0 -17L32 -28Z" fill="#166463"/>
+      <path d="M0 -115V-17L32 -28Z" fill="#093f46"/>
+      <path d="M0 -115L-27 -52L0 -43L24 -52Z" fill="#308682"/>
+      <path d="M0 -115V-43L24 -52Z" fill="#13585b"/>
+    </g>
+  </defs>
+  <rect width="1152" height="648" fill="url(#sky)"/>
+  <path d="M0 255L590 180V540L265 648H0Z" fill="url(#grid)"/>
+  <g stroke-linejoin="round">
+    <path d="M32 413L302 289L606 418L339 547Z" fill="#122333" stroke="#0a1622" stroke-width="34"/>
+    <path d="M31 391L302 267L606 396V420L339 548L31 416Z" fill="#1a3d4c"/>
+    <path d="M31 391L302 267L606 396L339 524Z" fill="#306965" stroke="#75aba4" stroke-width="2"/>
+    <path d="M339 524L606 396V421L339 548Z" fill="#102a39"/>
+    <path d="M31 407L339 540L606 412" fill="none" stroke="#5fccc9" stroke-width="2"/>
+    <use href="#fir" transform="translate(69 375) scale(1.16)"/>
+    <use href="#fir" transform="translate(131 320) scale(1.36)"/>
+    <use href="#fir" transform="translate(552 371) scale(1.24)"/>
+    <g transform="matrix(1 -.46 0 1 345 332)">
+      <rect width="202" height="170" fill="#36576b"/>
+      <rect width="202" height="170" fill="url(#siding)"/>
+      <path d="M0 0H202V29H0Z" fill="#172d42"/>
+      <use href="#glass" x="18" y="42"/>
+      <use href="#glass" x="120" y="42"/>
+      <path d="M0 149H202V170H0Z" fill="#1f394c"/>
+      <path d="M0 148H202" stroke="#80abae" stroke-width="4"/>
+    </g>
+    <g transform="matrix(1 .42 0 1 90 225)">
+      <path d="M0 170V0L127.5 -119L255 0V170Z" fill="url(#front)"/>
+      <path d="M0 170V0L127.5 -119L255 0V170Z" fill="url(#siding)"/>
+      <path d="M0 149H255V170H0Z" fill="#4c6c7e"/>
+      <path d="M0 1L127.5 -119L255 1V28L127.5 -90L0 28Z" fill="#23475e" opacity=".62"/>
+      <rect x="105" y="-53" width="45" height="43" fill="url(#window)" stroke="#133043" stroke-width="6"/>
+      <path d="M127 -53V-10M105 -32H150" stroke="#133043" stroke-width="4"/>
+      <use href="#glass" x="21" y="53"/>
+      <use href="#glass" x="174" y="53"/>
+      <rect x="99" y="43" width="56" height="124" fill="#163446" stroke="#e0e6d7" stroke-width="7"/>
+      <rect x="111" y="54" width="32" height="50" fill="url(#window)"/>
+      <circle cx="145" cy="120" r="4" fill="#ffd588"/>
+      <path d="M86 42H167L183 31H103Z" fill="#3e5a68"/>
+      <path d="M86 42H167V49H86Z" fill="#0b2034"/>
+    </g>
+    <path d="M69 221L217 145L417 54L274 130Z" fill="#3e687c"/>
+    <path d="M217 145L417 54L567 254L367 346Z" fill="url(#roof)"/>
+    <path d="M217 145L417 54L567 254L367 346Z" fill="url(#metal)"/>
+    <path d="M367 346L567 254V269L367 361Z" fill="#0b2132"/>
+    <path d="M68 221L217 145L367 346V362L217 161L68 237Z" fill="#d5e8e5"/>
+    <path d="M69 221L217 145L417 54M217 145L367 346L567 254" fill="none" stroke="#70cee0" stroke-width="4"/>
+    <path d="M187 431L248 456L179 489L119 463Z" fill="#8aacae"/>
+    <path d="M175 438L235 463M163 444L223 469M151 450L211 475" stroke="#315361" stroke-width="4"/>
+    <use href="#fir" transform="translate(503 443) scale(.8)"/>
+    <use href="#fir" transform="translate(551 423) scale(.64)"/>
+    <use href="#fir" transform="translate(103 406) scale(.71)"/>
+  </g>
+  <g font-family="Arial, sans-serif" fill="#f8fbfc">
+    <text x="635" y="133" font-size="47" font-weight="bold" letter-spacing="-1">Median sale price</text>
+    <text x="637" y="179" font-size="31" fill="#b7cbd2">By decade built</text>
+    <g fill="#aac1cc" font-size="25" text-anchor="end">
+      <text x="682" y="239">250k</text><text x="682" y="319">200k</text>
+      <text x="682" y="399">150k</text><text x="682" y="479">100k</text>
+    </g>
+    <path d="M701 230H1071M701 310H1071M701 390H1071M701 470H1071" stroke="#2d4856" stroke-width="2"/>
+    <g text-anchor="middle" font-size="26" fill="#b7cbd2">
+      <text x="701" y="518">1900s</text><text x="886" y="518">1950s</text><text x="1071" y="518">2000s</text>
+    </g>
+  </g>
+  <!-- medians from HousePricePrediction.csv, excluding unrecorded sale prices -->
+  <path d="M701 426.8L738 424L775 446L812 427.6L849 433.36L886 412.4L923 396.4L960 394L997 345.2L1034 303.6L1071 272.4V470H701Z" fill="url(#area)"/>
+  <path d="M701 426.8L738 424L775 446L812 427.6L849 433.36L886 412.4L923 396.4L960 394L997 345.2L1034 303.6L1071 272.4" fill="none" stroke="#76efd4" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <circle cx="1071" cy="272.4" r="19" fill="#57e3c7" opacity=".18"/>
+  <circle cx="1071" cy="272.4" r="8" fill="#a4ffef"/>
+</svg>

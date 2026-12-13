@@ -1,6 +1,12 @@
 // The viewBox of each overlay is the original preview's coordinate system.
 ;(() => {
   const previews = {
+    'house-price.svg': () => `
+      <path class="pm-prices" fill="none" stroke="#ebfffd" stroke-width="7" stroke-linecap="round"
+        stroke-linejoin="round" pathLength="1"
+        d="M701 426.8L738 424L775 446L812 427.6L849 433.36L886 412.4L923 396.4L960 394L997 345.2L1034 303.6L1071 272.4"/>
+      <circle class="pm-estimate" cx="1071" cy="272.4" r="13" fill="none" stroke="#76efd4" stroke-width="2.5"/>
+    `,
     'youtube.webp': () => {
       // Highlight the actual waveform, keeping the original video timestamp fixed.
       const amplitudes = [
