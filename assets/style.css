@@ -962,6 +962,7 @@ html[data-motion='off'] .education:before {
   transition: background-color 0.3s;
 }
 .project-feature:is(:hover, :focus-within) .project-copy .pill {
+  color: white;
   background: var(--rust);
 }
 @media (max-width: 1000px) {
