@@ -469,6 +469,35 @@ try {
           )
           continue
         }
+        if (target.matches('.project-heading')) {
+          play(target, [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0)' }], 720, delay)
+          play(
+            target.querySelector('svg'),
+            [
+              { rotate: '-30deg', scale: 0.7 },
+              { rotate: '0deg', scale: 1 },
+            ],
+            580,
+            delay,
+          )
+          continue
+        }
+        if (target.matches('.project-feature')) {
+          play(target, rise, 640, delay)
+          play(
+            target.querySelector('.project-cover'),
+            [
+              { translate: '0 16%', rotate: '-4deg', scale: 0.87, opacity: 0 },
+              { translate: '0 0', rotate: '0deg', scale: 1, opacity: 1 },
+            ],
+            860,
+            delay + 85,
+          )
+          target
+            .querySelectorAll('.project-stack li, h4, p')
+            .forEach((node, i) => play(node, rise, 490, delay + 75 + i * 62))
+          continue
+        }
         if (target.matches('.card,.milestone')) {
           play(target, rise, 585, delay)
           const cover = target.querySelector('div')
@@ -522,7 +551,7 @@ try {
     { threshold: 0.015 },
   )
   all(
-    'section>.eyebrow,section>h2,.bio h3,.bio>div>p,.bio dl,.education li,.role,.card,.skill-group,.milestone,.cert,.filters,.panels>*,footer>div',
+    'section>.eyebrow,section>h2,.bio h3,.bio>div>p,.bio dl,.education li,.role,.project-heading,.card,.skill-group,.milestone,.cert,.filters,.panels>*,footer>div',
   ).forEach((node) => reveal.observe(node))
 
   // Small pointer-based depth changes never shift the click targets on touch screens.
@@ -540,8 +569,9 @@ try {
           node.style.setProperty('--dx', x * 7 + 'px')
           node.style.setProperty('--dy', y * 7 + 'px')
         } else {
-          node.style.setProperty('--rx', -y * 6 + 'deg')
-          node.style.setProperty('--ry', x * 7 + 'deg')
+          const tilt = node.matches('.project-feature') ? 0.35 : 1
+          node.style.setProperty('--rx', -y * 6 * tilt + 'deg')
+          node.style.setProperty('--ry', x * 7 * tilt + 'deg')
         }
       })
     })

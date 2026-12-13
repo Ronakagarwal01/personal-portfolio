@@ -765,6 +765,31 @@ html[data-motion='off'] .education:before {
 #work .grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
+.project-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  font-size: clamp(20px, 1.65vw, 24px);
+}
+.project-heading svg {
+  width: 35px;
+  height: 35px;
+  color: var(--rust);
+  padding: 7px;
+  background: #ffe5d7;
+  border-radius: 11px;
+}
+.project-heading::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  margin-left: 6px;
+  background: var(--line);
+}
+#minor-projects {
+  margin-top: clamp(34px, 4vw, 60px);
+}
 .card,
 .milestone,
 .cert {
@@ -801,7 +826,7 @@ html[data-motion='off'] .education:before {
   object-fit: contain;
   padding-block: 8px;
 }
-:is(.card, .milestone, .cert) > :is(h3, p, small, span, a) {
+:is(.card, .milestone, .cert) > :is(h3, h4, p, small, span, a) {
   margin-inline: var(--inset);
 }
 :is(.card, .milestone, .cert) > small {
@@ -815,7 +840,8 @@ html[data-motion='off'] .education:before {
   color: var(--rust);
   margin-block: 22px 9px;
 }
-:is(.card, .milestone, .cert) h3 {
+.card h4,
+:is(.milestone, .cert) h3 {
   font-size: clamp(20px, 1.6vw, 24px);
 }
 :is(.card, .milestone, .cert) p {
@@ -860,6 +886,99 @@ html[data-motion='off'] .education:before {
 .card:has(:focus-visible) {
   outline: 3px solid var(--rust);
   outline-offset: 3px;
+}
+.card.project-feature {
+  display: grid;
+  grid-template-columns: 56% 1fr;
+  grid-template-rows: auto;
+  padding: 0;
+}
+.project-stage {
+  position: relative;
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+  padding: 8% 6%;
+  background: linear-gradient(120deg, #ffae72, #ff7047 53%, #ed3e21);
+}
+.project-stage::before {
+  content: '';
+  position: absolute;
+  inset: -25%;
+  background: repeating-radial-gradient(
+    ellipse at 35% 90%,
+    transparent 0 11px,
+    #fff5d84d 12px,
+    transparent 13px
+  );
+  transform: rotate(-19deg);
+}
+.project-stage .project-cover {
+  grid-row: auto;
+  aspect-ratio: 1672/941;
+  border-radius: clamp(8px, 1vw, 15px);
+  box-shadow:
+    0 18px 35px -9px #6e1e12a6,
+    0 0 0 1px #48170370;
+}
+.project-copy {
+  align-self: center;
+  padding: clamp(22px, 3.2vw, 50px);
+}
+.project-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  padding: 0;
+  margin-bottom: 18px;
+}
+.project-stack li {
+  font-weight: 590;
+  font-size: 13px;
+  line-height: 1.4;
+  padding: 4px 10px;
+  background: #fff0e7;
+  color: var(--rust);
+  border-radius: 7px;
+}
+.project-copy h4 {
+  font-size: clamp(25px, 2.5vw, 38px);
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.project-copy p {
+  font-size: clamp(15px, 1.15vw, 17px);
+  margin: 14px 0 24px;
+}
+.project-feature .project-copy .pill {
+  width: fit-content;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 18px;
+  color: white;
+  background: var(--ink);
+  transition: background-color 0.3s;
+}
+.project-feature:is(:hover, :focus-within) .project-copy .pill {
+  background: var(--rust);
+}
+@media (max-width: 1000px) {
+  .card.project-feature {
+    grid-template-columns: 50% 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .card.project-feature {
+    grid-template-columns: 1fr;
+  }
+  .project-copy {
+    padding: 22px var(--inset);
+  }
+  .project-stack {
+    margin-bottom: 14px;
+  }
 }
 .milestone > div {
   aspect-ratio: 1.69;

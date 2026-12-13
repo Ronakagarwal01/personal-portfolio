@@ -3,9 +3,6 @@
   isolation: isolate;
   background-color: #101114;
 }
-#work .project-cover:has(img[src$='workflow.webp']) {
-  background-color: #191919;
-}
 #work .project-cover .pm-overlay {
   position: absolute;
   inset: 0;
@@ -15,9 +12,17 @@
   transform: none;
   transition: transform 0.7s var(--ease);
 }
+html[data-motion='on'] .project-stage:has(.pm-active)::before {
+  animation: pm-ripple 12s ease-in-out infinite alternate;
+}
+@keyframes pm-ripple {
+  to {
+    transform: translate(4%, -3%) rotate(-8deg) scale(1.12);
+  }
+}
 @media (hover: hover) {
-  #work .card:hover .project-cover .pm-overlay,
-  #work .card:hover .project-cover img {
+  html[data-motion='on'] #work .card:hover .project-cover .pm-overlay,
+  html[data-motion='on'] #work .card:hover .project-cover img {
     transform: scale(1.012);
   }
 }
@@ -124,33 +129,6 @@
   48%,
   61% {
     transform: translateX(863px);
-  }
-}
-.pm-signal {
-  stroke-dasharray: 20 800;
-  animation: pm-signal 5.2s linear infinite;
-}
-@keyframes pm-signal {
-  0% {
-    stroke-dashoffset: 30;
-  }
-  90%,
-  100% {
-    stroke-dashoffset: -676;
-  }
-}
-.pm-node {
-  opacity: 0;
-  animation: pm-node 5.2s ease-in-out var(--arrival) infinite;
-}
-@keyframes pm-node {
-  0%,
-  19%,
-  100% {
-    opacity: 0;
-  }
-  5% {
-    opacity: 0.9;
   }
 }
 #work .project-cover:not(.pm-active) .pm-overlay * {

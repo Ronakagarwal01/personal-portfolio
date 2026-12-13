@@ -46,26 +46,6 @@
         <path d="M21 479V442H58M263 640H300V603" stroke-width="7" stroke-linecap="round" stroke="#fff5de" fill="none"/>
       </g>
     `,
-    'workflow.webp': () => `
-      <defs>
-        <clipPath id="pm-wire">
-          <rect x="327" y="330" width="86" height="35"/>
-          <rect x="485" y="256" width="110" height="94"/>
-          <rect x="667" y="256" width="98" height="109"/>
-          <rect x="838" y="334" width="68" height="26"/>
-        </clipPath>
-      </defs>
-      <g fill="none" clip-path="url(#pm-wire)" stroke-linecap="round">
-        <path id="pm-route" d="M327 347H412L485 335C539 335 540 274 594 274H668C719 274 714 347 764 347H906"/>
-        <use href="#pm-route" class="pm-signal" stroke="#4dffa9" opacity=".31" stroke-width="13"/>
-        <use href="#pm-route" class="pm-signal" stroke="#adffda" stroke-width="5"/>
-      </g>
-      <g fill="none" stroke="#75ffbc" stroke-width="3.5">
-        <rect class="pm-node" style="--arrival:.54s" x="413" y="312" width="72" height="71" rx="6"/>
-        <rect class="pm-node" style="--arrival:1.96s" x="595" y="239" width="72" height="71" rx="6"/>
-        <rect class="pm-node" style="--arrival:3.23s" x="765" y="312" width="72" height="71" rx="6"/>
-      </g>
-    `,
   }
 
   const visibility = new IntersectionObserver((entries) => {
