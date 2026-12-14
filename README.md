@@ -30,6 +30,8 @@ Open the local URL printed by Wrangler. Setup creates a local Worker configurati
 
 - `assets/index.html` and `assets/style.css` define the responsive portfolio. The browser loads the HTML, CSS and JavaScript directly.
 - `assets/orbit.js`, `assets/motion.js` and `assets/project-motion.js` handle gestures, scroll transitions and project previews. They respect reduced motion preferences.
+- `assets/appearance.js` restores the theme before first paint. `assets/experience.js` and `assets/experience.css` share page transitions, theme controls and pointer effects across the portfolio and project pages. The RA intro plays once per tab on a direct homepage visit.
+- `assets/network.js` draws an interactive 3D neural network in Skills. Drag or use arrow keys to rotate, press Home to reset the angle and select Send signal to trace a pulse. With motion paused, each press highlights a node in the next layer.
 - `assets/gallery.js` supports swiping, zooming, panning and keyboard navigation.
 - `worker.js` handles the contact form and visit timestamps. `schema.sql` creates the database tables without any visitor records.
 

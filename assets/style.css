@@ -193,17 +193,6 @@ header:before {
 #menu {
   display: none;
 }
-.read-progress {
-  position: fixed;
-  pointer-events: none;
-  left: 0;
-  top: 0;
-  right: 0;
-  height: 3px;
-  background: var(--orange);
-  transform-origin: left;
-  z-index: 10;
-}
 .pill,
 #message button,
 #more {

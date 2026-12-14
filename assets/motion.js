@@ -279,10 +279,6 @@ try {
   document.body.append(topLink)
   let lastY = scrollY
   // One scroll pass updates the progress strip and current chapter.
-  const progress = document.createElement('div')
-  progress.className = 'read-progress'
-  progress.setAttribute('aria-hidden', 'true')
-  document.body.append(progress)
   const sections = links.map((a) => one(a.hash))
   let previous = -1,
     queued = false
@@ -299,7 +295,7 @@ try {
       indicate(preview || links[current])
     }
     const fraction = Math.min(1, Math.max(0, scrollY / distance))
-    progress.style.transform = 'scaleX(' + fraction + ')'
+    root.style.setProperty('--progress', fraction)
     meter.style.strokeDashoffset = String(1 - fraction)
     if (scrollY < innerHeight * 0.88 || distance - scrollY < 115) topLink.classList.remove('visible')
     else if (Math.abs(lastY - scrollY) > 2 || wide.matches)
@@ -551,7 +547,7 @@ try {
     { threshold: 0.015 },
   )
   all(
-    'section>.eyebrow,section>h2,.bio h3,.bio>div>p,.bio dl,.education li,.role,.project-heading,.card,.skill-group,.milestone,.cert,.filters,.panels>*,footer>div',
+    'section>.eyebrow,section>h2,.skill-intro h2,.skill-intro .eyebrow,.bio h3,.bio>div>p,.bio dl,.education li,.role,.project-heading,.card,.skill-group,.milestone,.cert,.filters,.panels>*,footer>div',
   ).forEach((node) => reveal.observe(node))
 
   // Small pointer-based depth changes never shift the click targets on touch screens.
