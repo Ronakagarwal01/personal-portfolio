@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>YouTube RAG Assistant | Ronak Agarwal</title>
+    <meta
+      name="description"
+      content="How Ronak Agarwal uses LangChain and FAISS to find relevant YouTube captions and answer a question using four passages from a video."
+    />
+    <meta name="author" content="Ronak Agarwal" />
+    <link rel="canonical" href="https://ronakagarwal.pages.dev/projects/youtube-rag-assistant/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="YouTube RAG Assistant | Ronak Agarwal" />
+    <meta
+      property="og:description"
+      content="How Ronak Agarwal uses LangChain and FAISS to find relevant YouTube captions and answer a question using four passages from a video."
+    />
+    <meta property="og:url" content="https://ronakagarwal.pages.dev/projects/youtube-rag-assistant/" />
+    <meta property="og:image" content="https://ronakagarwal.pages.dev/youtube.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" as="font" href="/dm-sans.woff2" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/projects/notes.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "url": "https://ronakagarwal.pages.dev/projects/youtube-rag-assistant/",
+        "headline": "YouTube RAG Assistant",
+        "description": "How Ronak Agarwal uses LangChain and FAISS to find relevant YouTube captions and answer a question using four passages from a video.",
+        "author": {
+          "@type": "Person",
+          "@id": "https://ronakagarwal.pages.dev/#ronak-agarwal",
+          "name": "Ronak Agarwal",
+          "url": "https://ronakagarwal.pages.dev/"
+        },
+        "image": "https://ronakagarwal.pages.dev/youtube.webp",
+        "about": {
+          "@type": "SoftwareSourceCode",
+          "name": "YouTube RAG Assistant",
+          "programmingLanguage": "Python",
+          "codeRepository": "https://github.com/Ronakagarwal01/Youtube_Rag_Assistant",
+          "author": {
+            "@type": "Person",
+            "@id": "https://ronakagarwal.pages.dev/#ronak-agarwal",
+            "name": "Ronak Agarwal",
+            "url": "https://ronakagarwal.pages.dev/"
+          }
+        },
+        "isPartOf": { "@id": "https://ronakagarwal.pages.dev/#website" }
+      }
+    </script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/">RA<span>.</span></a
+      ><a href="/#work">← All projects</a>
+    </header>
+    <main>
+      <article>
+        <div class="hero">
+          <div>
+            <small>Retrieval-augmented generation</small>
+            <h1>YouTube RAG Assistant<span>.</span></h1>
+            <p>
+              What did the speaker say about alien civilizations? That was my test question for a notebook
+              that answers questions about a YouTube video using its captions.
+            </p>
+            <div class="actions">
+              <a class="button" href="https://github.com/Ronakagarwal01/Youtube_Rag_Assistant"
+                >View code on GitHub ↗</a
+              ><a class="author" href="/#about">By Ronak Agarwal</a>
+            </div>
+          </div>
+          <figure>
+            <img
+              src="/youtube.webp"
+              width="1152"
+              height="648"
+              alt="A video alongside a question and a transcript-based answer"
+              fetchpriority="high"
+            />
+          </figure>
+        </div>
+        <dl>
+          <div>
+            <dt>Chunk size</dt>
+            <dd>800 characters</dd>
+          </div>
+          <div>
+            <dt>Overlap</dt>
+            <dd>200 characters</dd>
+          </div>
+          <div>
+            <dt>Per question</dt>
+            <dd>4 passages</dd>
+          </div>
+        </dl>
+        <section>
+          <h2><small>01</small>From captions to searchable passages</h2>
+          <p>
+            I fetch the English captions with the YouTube Transcript API and join them into one document. A
+            sentence can cross a caption boundary, so I split the text again with LangChain. Each chunk shares
+            up to 200 characters with its neighbor to keep some of that context.
+          </p>
+        </section>
+        <section>
+          <h2><small>02</small>Finding the answer</h2>
+          <p>
+            I turn the passages into embeddings and index them with FAISS. For each question, I retrieve four
+            similar passages. The prompt asks the language model to use only those passages. In the example
+            above, the answer summarized the speaker’s arguments about extraterrestrial life and how people
+            look for signs of it.
+          </p>
+        </section>
+        <section>
+          <h2><small>03</small>What I would test next</h2>
+          <p>
+            A relevant passage can still leave out a crucial sentence. I’d keep the timestamps alongside each
+            chunk and show the source clip with the answer. I’d also test questions the video never addresses
+            to see when the assistant should say it doesn’t know.
+          </p>
+        </section>
+      </article>
+      <nav>
+        <a href="/#contact">Contact Ronak</a
+        ><a href="/projects/house-price-prediction/"><small>Next project</small>House Price Prediction →</a>
+      </nav>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Movie Recommendation System | Ronak Agarwal</title>
+    <meta
+      name="description"
+      content="How Ronak Agarwal built a movie recommender with TMDB data, cosine similarity and Streamlit, illustrated with a Batman Begins search."
+    />
+    <meta name="author" content="Ronak Agarwal" />
+    <link rel="canonical" href="https://ronakagarwal.pages.dev/projects/movie-recommendation-system/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Movie Recommendation System | Ronak Agarwal" />
+    <meta
+      property="og:description"
+      content="How Ronak Agarwal built a movie recommender with TMDB data, cosine similarity and Streamlit, illustrated with a Batman Begins search."
+    />
+    <meta property="og:url" content="https://ronakagarwal.pages.dev/projects/movie-recommendation-system/" />
+    <meta property="og:image" content="https://ronakagarwal.pages.dev/movie.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" as="font" href="/dm-sans.woff2" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/projects/notes.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "url": "https://ronakagarwal.pages.dev/projects/movie-recommendation-system/",
+        "headline": "Movie Recommendation System",
+        "description": "How Ronak Agarwal built a movie recommender with TMDB data, cosine similarity and Streamlit, illustrated with a Batman Begins search.",
+        "author": {
+          "@type": "Person",
+          "@id": "https://ronakagarwal.pages.dev/#ronak-agarwal",
+          "name": "Ronak Agarwal",
+          "url": "https://ronakagarwal.pages.dev/"
+        },
+        "image": "https://ronakagarwal.pages.dev/movie.webp",
+        "about": {
+          "@type": "SoftwareSourceCode",
+          "name": "Movie Recommendation System",
+          "programmingLanguage": "Python",
+          "codeRepository": "https://github.com/Ronakagarwal01/Movie-recommender-system",
+          "author": {
+            "@type": "Person",
+            "@id": "https://ronakagarwal.pages.dev/#ronak-agarwal",
+            "name": "Ronak Agarwal",
+            "url": "https://ronakagarwal.pages.dev/"
+          }
+        },
+        "isPartOf": { "@id": "https://ronakagarwal.pages.dev/#website" }
+      }
+    </script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/">RA<span>.</span></a
+      ><a href="/#work">← All projects</a>
+    </header>
+    <main>
+      <article>
+        <div class="hero">
+          <div>
+            <small>Content-based recommendations</small>
+            <h1>Movie Recommendation System<span>.</span></h1>
+            <p>
+              Choose Batman Begins and the notebook returns The Dark Knight first. The system can make that
+              suggestion without knowing who you are or which films you’ve watched.
+            </p>
+            <div class="actions">
+              <a class="button" href="https://github.com/Ronakagarwal01/Movie-recommender-system"
+                >View code on GitHub ↗</a
+              ><a class="author" href="/#about">By Ronak Agarwal</a>
+            </div>
+          </div>
+          <figure>
+            <img
+              src="/movie.webp"
+              width="1152"
+              height="648"
+              alt="Movie recommendation interface with Dune selected and a row of suggested films"
+              fetchpriority="high"
+            />
+          </figure>
+        </div>
+        <dl>
+          <div>
+            <dt>Vocabulary limit</dt>
+            <dd>5,000</dd>
+          </div>
+          <div>
+            <dt>Per search</dt>
+            <dd>5 films</dd>
+          </div>
+          <div>
+            <dt>Movie data</dt>
+            <dd>TMDB</dd>
+          </div>
+        </dl>
+        <section>
+          <h2><small>01</small>Building a description for each movie</h2>
+          <p>
+            I combine the overview, genres and keywords with cast and director information from TMDB. After
+            reducing related words to a common stem, I use CountVectorizer to represent each film with word
+            counts from a shared vocabulary.
+          </p>
+        </section>
+        <section>
+          <h2><small>02</small>Ranking similar movies</h2>
+          <p>
+            I compare the vectors with cosine similarity, which focuses on their direction instead of the
+            length of the descriptions. The Streamlit interface presents five suggestions with posters. For
+            Batman Begins, the notebook returned The Dark Knight and The Dark Knight Rises among the five.
+          </p>
+        </section>
+        <section>
+          <h2><small>03</small>Why a title is not an identifier</h2>
+          <p>
+            Two results in that same example were both labeled Batman. A viewer can’t tell from the title
+            alone whether they’re different releases. I’d use TMDB IDs to distinguish films and show each
+            release year beside the poster.
+          </p>
+        </section>
+      </article>
+      <nav>
+        <a href="/#contact">Contact Ronak</a
+        ><a href="/projects/youtube-rag-assistant/"><small>Next project</small>YouTube RAG Assistant →</a>
+      </nav>
+    </main>
+  </body>
+</html>

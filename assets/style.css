@@ -869,6 +869,18 @@ html[data-motion='off'] .education:before {
   position: absolute;
   inset: 0;
 }
+/* Keep the case study clickable above the card's full-size GitHub link. */
+#work .card .case-link {
+  display: inline-block;
+  position: relative;
+  z-index: 2;
+  color: var(--rust);
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+#work .card .case-link:is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
 .milestone svg,
 .card svg {
   width: 18px;

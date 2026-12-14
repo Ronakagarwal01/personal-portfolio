@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>House Price Prediction | Ronak Agarwal</title>
+    <meta
+      name="description"
+      content="Ronak Agarwal’s house price prediction notebook uses Python and scikit-learn to explore property features, missing prices and model evaluation."
+    />
+    <meta name="author" content="Ronak Agarwal" />
+    <link rel="canonical" href="https://ronakagarwal.pages.dev/projects/house-price-prediction/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="House Price Prediction | Ronak Agarwal" />
+    <meta
+      property="og:description"
+      content="Ronak Agarwal’s house price prediction notebook uses Python and scikit-learn to explore property features, missing prices and model evaluation."
+    />
+    <meta property="og:url" content="https://ronakagarwal.pages.dev/projects/house-price-prediction/" />
+    <meta property="og:image" content="https://ronakagarwal.pages.dev/ronak-agarwal-portfolio.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" as="font" href="/dm-sans.woff2" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/projects/notes.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "url": "https://ronakagarwal.pages.dev/projects/house-price-prediction/",
+        "headline": "House Price Prediction",
+        "description": "Ronak Agarwal’s house price prediction notebook uses Python and scikit-learn to explore property features, missing prices and model evaluation.",
+        "author": {
+          "@type": "Person",
+          "@id": "https://ronakagarwal.pages.dev/#ronak-agarwal",
+          "name": "Ronak Agarwal",
+          "url": "https://ronakagarwal.pages.dev/"
+        },
+        "image": "https://ronakagarwal.pages.dev/house-price.svg",
+        "about": {
+          "@type": "SoftwareSourceCode",
+          "name": "House Price Prediction",
+          "programmingLanguage": "Python",
+          "codeRepository": "https://github.com/Ronakagarwal01/House-Price-Prediction",
+          "author": {
+            "@type": "Person",
+            "@id": "https://ronakagarwal.pages.dev/#ronak-agarwal",
+            "name": "Ronak Agarwal",
+            "url": "https://ronakagarwal.pages.dev/"
+          }
+        },
+        "isPartOf": { "@id": "https://ronakagarwal.pages.dev/#website" }
+      }
+    </script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/">RA<span>.</span></a
+      ><a href="/#work">← All projects</a>
+    </header>
+    <main>
+      <article>
+        <div class="hero">
+          <div>
+            <small>Linear regression</small>
+            <h1>House Price Prediction<span>.</span></h1>
+            <p>
+              Can a linear model estimate a home’s sale price from its lot area, age and condition? I built a
+              baseline in scikit-learn and found that the biggest challenge was deciding which rows belonged
+              in the test set.
+            </p>
+            <div class="actions">
+              <a class="button" href="https://github.com/Ronakagarwal01/House-Price-Prediction"
+                >View code on GitHub ↗</a
+              ><a class="author" href="/#about">By Ronak Agarwal</a>
+            </div>
+          </div>
+          <figure>
+            <img
+              src="/house-price.svg"
+              width="1152"
+              height="648"
+              alt="House illustration and a chart comparing sale prices across construction decades"
+              fetchpriority="high"
+            />
+          </figure>
+        </div>
+        <dl>
+          <div>
+            <dt>Properties</dt>
+            <dd>2,919</dd>
+          </div>
+          <div>
+            <dt>Known prices</dt>
+            <dd>1,460</dd>
+          </div>
+          <div>
+            <dt>Test split</dt>
+            <dd>25%</dd>
+          </div>
+        </dl>
+        <section>
+          <h2><small>01</small>Preparing property records</h2>
+          <p>
+            I removed the identifier and used one-hot encoding for zoning, lot configuration, building type
+            and exterior material. That lets the regression use categories without treating one building type
+            as numerically larger than another.
+          </p>
+        </section>
+        <section>
+          <h2><small>02</small>Reading the result</h2>
+          <p>
+            The notebook reports an R² of about 0.35. There’s an important caveat. Only 1,460 of the 2,919
+            records have a recorded sale price. I filled the other prices with the overall mean before
+            splitting the data. That put estimated prices into both training and testing, so the score doesn’t
+            measure performance on real sales alone.
+          </p>
+        </section>
+        <section>
+          <h2><small>03</small>A better test</h2>
+          <p>
+            I’d split the 1,460 known sales first and fit the preprocessing steps on the training set alone.
+            I’d compare the model’s mean absolute error with a simple median-price baseline. The other 1,459
+            homes would be candidates for prediction, outside the evaluation set.
+          </p>
+        </section>
+      </article>
+      <nav>
+        <a href="/#contact">Contact Ronak</a
+        ><a href="/projects/movie-recommendation-system/"
+          ><small>Next project</small>Movie Recommendation System →</a
+        >
+      </nav>
+    </main>
+  </body>
+</html>
