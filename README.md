@@ -37,6 +37,8 @@ The main site runs on [Cloudflare Pages](https://ronakagarwal.pages.dev/). The [
 
 ## Publishing updates
 
+The homepage is the only page in [the sitemap](https://ronakagarwal.pages.dev/sitemap.xml). Sections such as Projects and Skills use anchors on that page. Keep the Google verification tag in place for this site. If you publish a fork, replace it with your own tag and update the canonical URL, profile links, sharing metadata, `robots.txt` and `sitemap.xml`.
+
 The two deployments are independent. Pushing to GitHub alone does not publish changes. For a standalone checkout, put the Pages project name, compatibility date, `pages_build_output_dir` set to `../assets`, and the production D1 binding named `DB` in `pages/wrangler.jsonc`. Keep both production configurations and `private-config.js` out of Git.
 
 From the repository root, deploy both sites with the configured Cloudflare account.
