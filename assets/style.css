@@ -341,7 +341,126 @@ h1 i {
 }
 .actions {
   gap: 13px;
-  margin: 28px 0 35px;
+  margin: 28px 0 7px;
+}
+.quick-contact,
+.quick-contact a {
+  display: flex;
+  align-items: center;
+}
+.quick-contact {
+  margin-bottom: 20px;
+  gap: 18px;
+}
+.quick-contact a {
+  gap: 8px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+.quick-contact svg {
+  width: 19px;
+  height: 19px;
+  color: var(--rust);
+  transition: transform 0.3s var(--ease);
+}
+.quick-contact a:first-child svg {
+  color: #087f47;
+  width: 21px;
+  height: 21px;
+}
+[data-theme='dark'] .quick-contact a:first-child svg {
+  color: #52dc95;
+}
+.quick-contact a + a:before {
+  content: '';
+  height: 16px;
+  width: 1px;
+  background: var(--line);
+  margin-right: 10px;
+}
+.quick-contact a:hover svg {
+  transform: translateY(-2px) rotate(-6deg);
+}
+.quick-contact a:hover,
+.share-url:hover {
+  color: var(--rust);
+}
+html:has(.share-dialog[open]) {
+  overflow: hidden;
+}
+.share-dialog {
+  color: var(--ink);
+  background: var(--paper);
+  width: min(92vw, 382px);
+  max-height: 92dvh;
+  padding: 30px clamp(14px, 4vw, 28px) 24px;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  text-align: center;
+  box-shadow: 0 18px 90px #0003;
+  overscroll-behavior: contain;
+}
+.share-dialog::backdrop {
+  background: #12121099;
+  backdrop-filter: blur(6px);
+}
+.share-close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.share-close:hover {
+  background: var(--soft);
+}
+.share-dialog h2 {
+  font-size: 25px;
+  margin: 0 0 7px;
+}
+.share-dialog p,
+.share-url {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.share-dialog img {
+  width: min(100%, 246px);
+  border-radius: 14px;
+  margin: 20px auto 10px;
+  box-shadow: 0 0 0 1px var(--line);
+  image-rendering: pixelated;
+}
+.share-options {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+.share-options > * {
+  display: grid;
+  place-items: center;
+  flex: 1;
+  min-height: 46px;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  font-weight: 620;
+  font-size: 14px;
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+.share-options a {
+  border-color: transparent;
+  background: var(--ink);
+  color: var(--paper);
+}
+.share-options > :hover {
+  color: var(--paper);
+  background: var(--rust);
 }
 .totals a {
   line-height: 1.25;
@@ -1544,7 +1663,7 @@ footer .social svg {
   }
   .actions {
     gap: 8px;
-    margin-block: 24px 30px;
+    margin-block: 24px 6px;
   }
   .actions a.pill {
     font-size: 14px;
@@ -1711,8 +1830,12 @@ footer .social svg {
     text-wrap: balance;
   }
   .actions {
-    margin: 21px 0 25px;
+    margin: 21px 0 5px;
     gap: 10px;
+  }
+  .quick-contact {
+    justify-content: center;
+    margin-bottom: 14px;
   }
   .actions a.pill {
     padding-inline: 16px;
