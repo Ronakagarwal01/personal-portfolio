@@ -202,50 +202,6 @@ try {
     }
   }
 
-  // The QR image itself is the fallback on browsers without a modal dialog.
-  const share = one('.share-dialog')
-  if (share?.showModal) {
-    const url = share.querySelector('.share-url')
-    const copy = share.querySelector('.share-options button')
-    let reset
-    one('#share-qr').onclick = (event) => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
-      event.preventDefault()
-      share.showModal()
-      play(
-        share,
-        [
-          { opacity: 0, transform: 'translateY(10px) scale(.96)' },
-          { opacity: 1, transform: 'none' },
-        ],
-        260,
-      )
-    }
-    share.querySelector('.share-close').onclick = () => share.close()
-    share.onclick = (event) => {
-      if (event.target !== share) return
-      const box = share.getBoundingClientRect()
-      if (
-        event.clientX < box.left ||
-        event.clientX > box.right ||
-        event.clientY < box.top ||
-        event.clientY > box.bottom
-      )
-        share.close()
-    }
-    copy.onclick = async () => {
-      clearTimeout(reset)
-      try {
-        await navigator.clipboard.writeText(url.href)
-        copy.textContent = 'Link copied'
-      } catch {
-        window.getSelection()?.selectAllChildren(url)
-        copy.textContent = 'Copy manually'
-      }
-      reset = setTimeout(() => (copy.textContent = 'Copy link'), 3000)
-    }
-  }
-
   // Keep mailto and copying the address as two distinct actions.
   const email = one('.detail[href^="mailto:"]')
   if (navigator.clipboard?.writeText) {

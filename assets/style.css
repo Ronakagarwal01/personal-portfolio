@@ -350,7 +350,6 @@ h1 i {
 }
 .quick-contact {
   margin-bottom: 20px;
-  gap: 18px;
 }
 .quick-contact a {
   gap: 8px;
@@ -360,107 +359,19 @@ h1 i {
   transition: color 0.2s;
 }
 .quick-contact svg {
-  width: 19px;
-  height: 19px;
-  color: var(--rust);
-  transition: transform 0.3s var(--ease);
-}
-.quick-contact a:first-child svg {
   color: #087f47;
   width: 21px;
   height: 21px;
+  transition: transform 0.3s var(--ease);
 }
-[data-theme='dark'] .quick-contact a:first-child svg {
+[data-theme='dark'] .quick-contact a svg {
   color: #52dc95;
-}
-.quick-contact a + a:before {
-  content: '';
-  height: 16px;
-  width: 1px;
-  background: var(--line);
-  margin-right: 10px;
 }
 .quick-contact a:hover svg {
   transform: translateY(-2px) rotate(-6deg);
 }
-.quick-contact a:hover,
-.share-url:hover {
+.quick-contact a:hover {
   color: var(--rust);
-}
-html:has(.share-dialog[open]) {
-  overflow: hidden;
-}
-.share-dialog {
-  color: var(--ink);
-  background: var(--paper);
-  width: min(92vw, 382px);
-  max-height: 92dvh;
-  padding: 30px clamp(14px, 4vw, 28px) 24px;
-  border-radius: 24px;
-  border: 1px solid var(--line);
-  text-align: center;
-  box-shadow: 0 18px 90px #0003;
-  overscroll-behavior: contain;
-}
-.share-dialog::backdrop {
-  background: #12121099;
-  backdrop-filter: blur(6px);
-}
-.share-close {
-  position: absolute;
-  top: 6px;
-  right: 6px;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-}
-.share-close:hover {
-  background: var(--soft);
-}
-.share-dialog h2 {
-  font-size: 25px;
-  margin: 0 0 7px;
-}
-.share-dialog p,
-.share-url {
-  font-size: 14px;
-  overflow-wrap: anywhere;
-}
-.share-dialog img {
-  width: min(100%, 246px);
-  border-radius: 14px;
-  margin: 20px auto 10px;
-  box-shadow: 0 0 0 1px var(--line);
-  image-rendering: pixelated;
-}
-.share-options {
-  display: flex;
-  gap: 10px;
-  margin-top: 20px;
-}
-.share-options > * {
-  display: grid;
-  place-items: center;
-  flex: 1;
-  min-height: 46px;
-  border-radius: 99px;
-  border: 1px solid var(--line);
-  font-weight: 620;
-  font-size: 14px;
-  transition:
-    background 0.25s,
-    color 0.25s;
-}
-.share-options a {
-  border-color: transparent;
-  background: var(--ink);
-  color: var(--paper);
-}
-.share-options > :hover {
-  color: var(--paper);
-  background: var(--rust);
 }
 .totals a {
   line-height: 1.25;
