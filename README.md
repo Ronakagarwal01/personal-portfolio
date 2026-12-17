@@ -11,6 +11,7 @@ I built this site to share my AI projects, internship experience and hackathon w
 | Category | Project | What it does |
 | --- | --- | --- |
 | Major | [YouTube RAG Assistant](https://github.com/Ronakagarwal01/Youtube_Rag_Assistant) | Answers questions using relevant passages from video transcripts. |
+| Minor | [Employee Turnover Prediction](https://github.com/Ronakagarwal01/Employee-Turnover-Prediction) | Compares logistic regression models on a held-out test set. |
 | Minor | [House Price Prediction](https://github.com/Ronakagarwal01/House-Price-Prediction) | Estimates sale prices using linear regression on property features such as lot size, year built and condition. |
 | Minor | [Movie Recommendation System](https://github.com/Ronakagarwal01/Movie-recommender-system) | Compares movie features using cosine similarity and displays matching posters. |
 

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1152" height="648" viewBox="0 0 1152 648">
+<title>Employee turnover · L1 classification results</title>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#312052"/><stop offset="1" stop-color="#121326"/></linearGradient>
+<pattern id="dots" width="27" height="27" patternUnits="userSpaceOnUse"><circle cx="13.5" cy="13.5" r="9.8" fill="#c7b4ff"/></pattern>
+<pattern id="miss" width="27" height="27" patternUnits="userSpaceOnUse"><circle cx="13.5" cy="13.5" r="9.8" fill="#fe9362"/></pattern></defs>
+<rect width="1152" height="648" fill="url(#bg)"/>
+<g font-family="Arial,sans-serif" fill="#fff">
+<text x="66" y="133" font-size="31" letter-spacing="4" fill="#dbd0ff">TURNOVER / L1</text>
+<text x="58" y="298" font-size="126" font-weight="700" letter-spacing="-6">87.04%</text>
+<text x="67" y="362" font-size="42">Test accuracy</text>
+<path d="M68 420H502" stroke="#817996"/>
+<circle cx="81" cy="481" r="11" fill="#c7b4ff"/><circle cx="81" cy="545" r="11" fill="#fe9362"/>
+<g font-size="34"><text x="112" y="493">235 correct</text><text x="112" y="557">35 incorrect</text></g>
+<g transform="translate(600 115)"><path fill="url(#dots)" d="M0 0H486V351H27V378H0Z"/><path fill="url(#miss)" d="M27 351H486V405H0V378H27Z"/></g>
+</g></svg>

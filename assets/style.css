@@ -782,7 +782,7 @@ html[data-motion='off'] .education:before {
   gap: var(--space);
 }
 #work .grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .project-heading {
   display: flex;
@@ -1884,6 +1884,13 @@ footer .social svg {
   footer {
     padding-top: 36px;
     gap: 26px;
+  }
+}
+@media (min-width: 601px) and (max-width: 760px) {
+  #work .grid .card:last-child {
+    grid-column: 1 / -1;
+    width: calc((100% - var(--space)) / 2);
+    justify-self: center;
   }
 }
 @media (max-width: 600px) {

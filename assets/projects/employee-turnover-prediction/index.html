@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
+    <script src="/appearance.js?v=1"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Employee Turnover Prediction | Ronak Agarwal</title>
+    <meta
+      name="description"
+      content="Ronak Agarwal compares logistic regression models for employee turnover using precision, recall and F1 on a 270-record test set."
+    />
+    <meta name="author" content="Ronak Agarwal" />
+    <link rel="canonical" href="https://ronakagarwal.pages.dev/projects/employee-turnover-prediction/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Employee Turnover Prediction | Ronak Agarwal" />
+    <meta
+      property="og:description"
+      content="Ronak Agarwal compares logistic regression models for employee turnover using precision, recall and F1 on a 270-record test set."
+    />
+    <meta property="og:url" content="https://ronakagarwal.pages.dev/projects/employee-turnover-prediction/" />
+    <meta property="og:image" content="https://ronakagarwal.pages.dev/ronak-agarwal-portfolio.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" as="font" href="/dm-sans.woff2" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/projects/notes.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "url": "https://ronakagarwal.pages.dev/projects/employee-turnover-prediction/",
+        "headline": "Employee Turnover Prediction",
+        "description": "Ronak Agarwal compares logistic regression models for employee turnover using precision, recall and F1 on a 270-record test set.",
+        "author": {
+          "@type": "Person",
+          "@id": "https://ronakagarwal.pages.dev/#ronak-agarwal",
+          "name": "Ronak Agarwal",
+          "url": "https://ronakagarwal.pages.dev/"
+        },
+        "image": "https://ronakagarwal.pages.dev/turnover.svg",
+        "about": {
+          "@type": "SoftwareSourceCode",
+          "name": "Employee Turnover Prediction",
+          "programmingLanguage": "Python",
+          "codeRepository": "https://github.com/Ronakagarwal01/Employee-Turnover-Prediction",
+          "author": {
+            "@type": "Person",
+            "@id": "https://ronakagarwal.pages.dev/#ronak-agarwal",
+            "name": "Ronak Agarwal",
+            "url": "https://ronakagarwal.pages.dev/"
+          }
+        },
+        "isPartOf": { "@id": "https://ronakagarwal.pages.dev/#website" }
+      }
+    </script>
+    <link rel="stylesheet" href="/experience.css?v=1" />
+    <script defer src="/experience.js?v=1"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/">RA<span>.</span></a
+      ><a href="/#work">← All projects</a>
+    </header>
+    <main>
+      <article>
+        <div class="hero">
+          <div>
+            <small>Binary classification</small>
+            <h1>Employee Turnover Prediction<span>.</span></h1>
+            <p>
+              Which model handles employee turnover best? I compared three logistic regression configurations
+              in Python on the same test set. Only three predictions separated the top score from the
+              baseline.
+            </p>
+            <div class="actions">
+              <a class="button" href="https://github.com/Ronakagarwal01/Employee-Turnover-Prediction"
+                >View code on GitHub ↗</a
+              ><a class="author" href="/#about">By Ronak Agarwal</a>
+            </div>
+          </div>
+          <figure>
+            <img
+              src="/turnover.svg"
+              width="1152"
+              height="648"
+              alt="L1 logistic regression correctly classified 235 of 270 test records"
+              fetchpriority="high"
+            />
+          </figure>
+        </div>
+        <dl>
+          <div>
+            <dt>Test records</dt>
+            <dd>270</dd>
+          </div>
+          <div>
+            <dt>L1 accuracy</dt>
+            <dd>87.04%</dd>
+          </div>
+          <div>
+            <dt>Turnover F1</dt>
+            <dd>0.86</dd>
+          </div>
+        </dl>
+        <section>
+          <h2><small>01</small>Setting up the comparison</h2>
+          <p>
+            I separated the turnover label from the input columns in pandas and used scikit-learn to hold out
+            20% of the records. Each model saw the same training examples and faced the same 270 test cases.
+          </p>
+        </section>
+        <section>
+          <h2><small>02</small>What changed with regularization?</h2>
+          <p>
+            The default model and the explicit L2 configuration each classified 232 records correctly
+            (85.93%). The L1 configuration used a different solver and a stronger penalty. It got 235 right.
+            Since several settings changed, this test alone can’t tell me which change caused the improvement.
+          </p>
+        </section>
+        <section>
+          <h2><small>03</small>Looking beyond accuracy</h2>
+          <p>
+            Of the 270 test cases, 125 were labeled as turnover. For that class, the L1 model reached 88%
+            precision and 83% recall. Its F1 score rose from 0.84 to 0.86. I’d repeat the comparison across
+            multiple splits before deciding whether the difference holds up.
+          </p>
+        </section>
+      </article>
+      <nav>
+        <a href="/#contact">Contact Ronak</a
+        ><a href="/projects/house-price-prediction/"><small>Next project</small>House Price Prediction →</a>
+      </nav>
+    </main>
+  </body>
+</html>
