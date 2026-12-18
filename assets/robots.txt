@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://ronakagarwal.pages.dev/sitemap.xml
+Sitemap: https://ronakagarwal.tech/sitemap.xml

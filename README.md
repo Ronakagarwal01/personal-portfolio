@@ -1,12 +1,12 @@
 # Ronak Agarwal · AI/ML portfolio
 
-[View the live portfolio](https://ronakagarwal.pages.dev/)
+[View the live portfolio](https://ronakagarwal.tech/)
 
 I built this site to share my AI projects, internship experience and hackathon work. Try dragging the skills around my portrait or opening a certificate to zoom in. The header lets you pause motion across the site.
 
-[![Ronak Agarwal’s portfolio homepage](docs/portfolio.png)](https://ronakagarwal.pages.dev/)
+[![Ronak Agarwal’s portfolio homepage](docs/portfolio.png)](https://ronakagarwal.tech/)
 
-## [Selected projects](https://ronakagarwal.pages.dev/#work)
+## [Selected projects](https://ronakagarwal.tech/#work)
 
 | Category | Project | What it does |
 | --- | --- | --- |
@@ -36,11 +36,11 @@ Open the local URL printed by Wrangler. Setup creates a local Worker configurati
 - `assets/gallery.js` supports swiping, zooming, panning and keyboard navigation.
 - `worker.js` handles the contact form and visit timestamps. `schema.sql` creates the database tables without any visitor records.
 
-The main site runs on [Cloudflare Pages](https://ronakagarwal.pages.dev/). The [original Workers link](https://ronak-agarwal-ai.ronakagarwaloffical.workers.dev/) also works. Both deployments serve the same assets and use the same D1 database. The Pages function in `pages/functions/api/` forwards API requests to the shared handler in `worker.js`.
+The main site runs on [Cloudflare Workers](https://ronakagarwal.tech/) with a [Pages mirror](https://ronakagarwal.pages.dev/). The [original Workers link](https://ronak-agarwal-ai.ronakagarwaloffical.workers.dev/) also works. Both deployments serve the same assets and use the same D1 database. The Pages function in `pages/functions/api/` forwards API requests to the shared handler in `worker.js`.
 
 ## Publishing updates
 
-The [XML sitemap](https://ronakagarwal.pages.dev/sitemap.xml) and its plain-text alternative list the homepage and three project case studies. Add new standalone pages to both `assets/sitemap.xml` and `assets/sitemap.txt`. Keep the Google verification tag in place for this site. If you publish a fork, replace it with your own tag and update the profile links, sharing metadata, canonical URLs, `robots.txt` and both sitemaps.
+The [XML sitemap](https://ronakagarwal.tech/sitemap.xml) and its plain-text alternative list the homepage and four project case studies. Add new standalone pages to both `assets/sitemap.xml` and `assets/sitemap.txt`. Keep the Google verification tag in place for this site. If you publish a fork, replace it with your own tag and update the profile links, sharing metadata, canonical URLs, `robots.txt` and both sitemaps.
 
 The two deployments are independent. Pushing to GitHub alone does not publish changes. For a standalone checkout, put the Pages project name, compatibility date, `pages_build_output_dir` set to `../assets`, and the production D1 binding named `DB` in `pages/wrangler.jsonc`. Keep both production configurations and `private-config.js` out of Git.
 

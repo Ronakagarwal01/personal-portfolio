@@ -1,4 +1,5 @@
-https://ronakagarwal.pages.dev/
-https://ronakagarwal.pages.dev/projects/youtube-rag-assistant/
-https://ronakagarwal.pages.dev/projects/house-price-prediction/
-https://ronakagarwal.pages.dev/projects/movie-recommendation-system/
+https://ronakagarwal.tech/
+https://ronakagarwal.tech/projects/youtube-rag-assistant/
+https://ronakagarwal.tech/projects/house-price-prediction/
+https://ronakagarwal.tech/projects/movie-recommendation-system/
+https://ronakagarwal.tech/projects/employee-turnover-prediction/

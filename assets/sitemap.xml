@@ -2,30 +2,30 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://ronakagarwal.pages.dev/</loc>
+    <loc>https://ronakagarwal.tech/</loc>
     <image:image>
-      <image:loc>https://ronakagarwal.pages.dev/ronak.jpg</image:loc>
+      <image:loc>https://ronakagarwal.tech/ronak.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://ronakagarwal.pages.dev/ace.jpg</image:loc>
+      <image:loc>https://ronakagarwal.tech/ace.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://ronakagarwal.pages.dev/tie.jpg</image:loc>
+      <image:loc>https://ronakagarwal.tech/tie.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://ronakagarwal.pages.dev/jec.jpg</image:loc>
+      <image:loc>https://ronakagarwal.tech/jec.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ronakagarwal.pages.dev/projects/youtube-rag-assistant/</loc>
+    <loc>https://ronakagarwal.tech/projects/youtube-rag-assistant/</loc>
   </url>
   <url>
-    <loc>https://ronakagarwal.pages.dev/projects/house-price-prediction/</loc>
+    <loc>https://ronakagarwal.tech/projects/house-price-prediction/</loc>
   </url>
   <url>
-    <loc>https://ronakagarwal.pages.dev/projects/movie-recommendation-system/</loc>
+    <loc>https://ronakagarwal.tech/projects/movie-recommendation-system/</loc>
   </url>
   <url>
-    <loc>https://ronakagarwal.pages.dev/projects/employee-turnover-prediction/</loc>
+    <loc>https://ronakagarwal.tech/projects/employee-turnover-prediction/</loc>
   </url>
 </urlset>
