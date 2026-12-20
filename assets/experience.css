@@ -164,7 +164,6 @@ header:has(.brand) {
 }
 [data-theme='dark']
   :is(
-    .project-heading svg,
     .project-stack li,
     .detail svg,
     .skill-group summary h3 svg,

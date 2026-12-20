@@ -349,6 +349,7 @@ h1 i {
   align-items: center;
 }
 .quick-contact {
+  gap: 22px;
   margin-bottom: 20px;
 }
 .quick-contact a {
@@ -357,6 +358,9 @@ h1 i {
   font-size: 14px;
   font-weight: 600;
   transition: color 0.2s;
+}
+.quick-contact a[href="#contact"] svg {
+  color: var(--rust);
 }
 .quick-contact svg {
   color: #087f47;
@@ -784,30 +788,8 @@ html[data-motion='off'] .education:before {
 #work .grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
-.project-heading {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 18px;
-  font-size: clamp(20px, 1.65vw, 24px);
-}
-.project-heading svg {
-  width: 35px;
-  height: 35px;
-  color: var(--rust);
-  padding: 7px;
-  background: #ffe5d7;
-  border-radius: 11px;
-}
-.project-heading::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  margin-left: 6px;
-  background: var(--line);
-}
-#minor-projects {
-  margin-top: clamp(34px, 4vw, 60px);
+#work .project-feature + .grid {
+  margin-top: clamp(18px, 2vw, 28px);
 }
 .card,
 .milestone,
@@ -859,7 +841,7 @@ html[data-motion='off'] .education:before {
   color: var(--rust);
   margin-block: 22px 9px;
 }
-.card h4,
+.card h3,
 :is(.milestone, .cert) h3 {
   font-size: clamp(20px, 1.6vw, 24px);
 }
@@ -973,7 +955,7 @@ html[data-motion='off'] .education:before {
   color: var(--rust);
   border-radius: 7px;
 }
-.project-copy h4 {
+.project-copy h3 {
   font-size: clamp(25px, 2.5vw, 38px);
   line-height: 1.12;
   letter-spacing: -0.04em;
@@ -2822,5 +2804,19 @@ html[data-motion='on'] .offscreen .eyebrow b:after {
 @media (prefers-reduced-motion: reduce) {
   html:not([data-motion='on']) .skill-group::details-content {
     transition: none;
+  }
+}
+
+@media (min-width: 381px) and (max-width: 414px) {
+  .actions a.pill {
+    padding-inline: 11px;
+  }
+}
+@media (max-width: 360px) {
+  .actions .pill[href="#work"] svg {
+    display: none;
+  }
+  .actions a.pill {
+    padding-inline: 9px;
   }
 }

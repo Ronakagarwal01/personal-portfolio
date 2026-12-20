@@ -490,7 +490,7 @@ try {
             delay + 85,
           )
           target
-            .querySelectorAll('.project-stack li, h4, p')
+            .querySelectorAll('.project-stack li, h3, p')
             .forEach((node, i) => play(node, rise, 490, delay + 75 + i * 62))
           continue
         }
