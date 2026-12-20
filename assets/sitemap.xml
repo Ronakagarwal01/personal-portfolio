@@ -6,15 +6,6 @@
     <image:image>
       <image:loc>https://ronakagarwal.tech/ronak.jpg</image:loc>
     </image:image>
-    <image:image>
-      <image:loc>https://ronakagarwal.tech/ace.jpg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://ronakagarwal.tech/tie.jpg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://ronakagarwal.tech/jec.jpg</image:loc>
-    </image:image>
   </url>
   <url>
     <loc>https://ronakagarwal.tech/projects/youtube-rag-assistant/</loc>
@@ -33,5 +24,17 @@
   </url>
   <url>
     <loc>https://ronakagarwal.tech/projects/employee-turnover-prediction/</loc>
+  </url>
+  <url>
+    <loc>https://ronakagarwal.tech/hackathons/</loc>
+    <image:image>
+      <image:loc>https://ronakagarwal.tech/ace.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ronakagarwal.tech/tie.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ronakagarwal.tech/jec.jpg</image:loc>
+    </image:image>
   </url>
 </urlset>

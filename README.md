@@ -40,7 +40,7 @@ The main site runs on [Cloudflare Workers](https://ronakagarwal.tech/) with a [P
 
 ## Publishing updates
 
-The [XML sitemap](https://ronakagarwal.tech/sitemap.xml) and its plain-text alternative list the homepage and four project case studies. Add new standalone pages to both `assets/sitemap.xml` and `assets/sitemap.txt`. Keep the Google verification tag in place for this site. If you publish a fork, replace it with your own tag and update the profile links, sharing metadata, canonical URLs, `robots.txt` and both sitemaps.
+The [XML sitemap](https://ronakagarwal.tech/sitemap.xml) and its plain-text alternative list the homepage, four project case studies and [hackathon results](https://ronakagarwal.tech/hackathons/). Add new standalone pages to both `assets/sitemap.xml` and `assets/sitemap.txt`. Keep the Google verification tag in place for this site. If you publish a fork, replace it with your own tag and update the profile links, sharing metadata, canonical URLs, `robots.txt` and both sitemaps.
 
 The two deployments are independent. Pushing to GitHub alone does not publish changes. For a standalone checkout, put the Pages project name, compatibility date, `pages_build_output_dir` set to `../assets`, and the production D1 binding named `DB` in `pages/wrangler.jsonc`. Keep both production configurations and `private-config.js` out of Git.
 
