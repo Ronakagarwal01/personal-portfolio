@@ -18,12 +18,18 @@
   </url>
   <url>
     <loc>https://ronakagarwal.tech/projects/youtube-rag-assistant/</loc>
+    <image:image>
+      <image:loc>https://ronakagarwal.tech/youtube.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://ronakagarwal.tech/projects/house-price-prediction/</loc>
   </url>
   <url>
     <loc>https://ronakagarwal.tech/projects/movie-recommendation-system/</loc>
+    <image:image>
+      <image:loc>https://ronakagarwal.tech/movie.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://ronakagarwal.tech/projects/employee-turnover-prediction/</loc>
