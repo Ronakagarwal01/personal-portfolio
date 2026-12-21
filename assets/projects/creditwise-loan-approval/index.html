@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
+    <script src="/appearance.js?v=1"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CreditWise Loan Approval System | Ronak Agarwal</title>
+    <meta
+      name="description"
+      content="Ronak Agarwal compares logistic regression, KNN and Naive Bayes on 200 loan applications and explains the trade-off between precision and recall."
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="author" content="Ronak Agarwal" />
+    <link rel="canonical" href="https://ronakagarwal.tech/projects/creditwise-loan-approval/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="CreditWise Loan Approval System | Ronak Agarwal" />
+    <meta
+      property="og:description"
+      content="Ronak Agarwal compares logistic regression, KNN and Naive Bayes on 200 loan applications and explains the trade-off between precision and recall."
+    />
+    <meta property="og:url" content="https://ronakagarwal.tech/projects/creditwise-loan-approval/" />
+    <meta property="og:image" content="https://ronakagarwal.tech/ronak-agarwal-portfolio.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" as="font" href="/dm-sans.woff2" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/projects/notes.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "@id": "https://ronakagarwal.tech/projects/creditwise-loan-approval/#article",
+        "mainEntityOfPage": "https://ronakagarwal.tech/projects/creditwise-loan-approval/",
+        "inLanguage": "en-IN",
+        "url": "https://ronakagarwal.tech/projects/creditwise-loan-approval/",
+        "headline": "CreditWise Loan Approval System",
+        "description": "Ronak Agarwal compares logistic regression, KNN and Naive Bayes on 200 loan applications and explains the trade-off between precision and recall.",
+        "author": {
+          "@type": "Person",
+          "@id": "https://ronakagarwal.tech/#ronak-agarwal",
+          "name": "Ronak Agarwal",
+          "url": "https://ronakagarwal.tech/"
+        },
+        "image": "https://ronakagarwal.tech/creditwise.svg",
+        "about": {
+          "@type": "SoftwareSourceCode",
+          "name": "CreditWise Loan Approval System",
+          "programmingLanguage": "Python",
+          "codeRepository": "https://github.com/Ronakagarwal01/CreditWise---Loan-Approval-System",
+          "author": {
+            "@type": "Person",
+            "@id": "https://ronakagarwal.tech/#ronak-agarwal",
+            "name": "Ronak Agarwal",
+            "url": "https://ronakagarwal.tech/"
+          }
+        },
+        "isPartOf": { "@id": "https://ronakagarwal.tech/#website" }
+      }
+    </script>
+    <link rel="stylesheet" href="/experience.css?v=1" />
+    <script defer src="/experience.js?v=1"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/" aria-label="Ronak Agarwal home">RA<span>.</span></a
+      ><a href="/#work">← All projects</a>
+    </header>
+    <main>
+      <article>
+        <div class="hero">
+          <div>
+            <small>Binary classification</small>
+            <h1>CreditWise Loan Approval System<span>.</span></h1>
+            <p>
+              Can a model predict which loan applications were approved? I compared three classifiers
+              on the same 200 applications. Logistic regression matched 174 recorded decisions,
+              just one more than Naive Bayes.
+            </p>
+            <div class="actions">
+              <a class="button" href="https://github.com/Ronakagarwal01/CreditWise---Loan-Approval-System"
+                >View code on GitHub ↗</a
+              ><a class="author" href="/#about">By Ronak Agarwal</a>
+            </div>
+          </div>
+          <figure>
+            <img
+              src="/creditwise.svg"
+              width="1152"
+              height="648"
+              alt="F1 scores for logistic regression, Naive Bayes and KNN"
+              fetchpriority="high"
+            />
+          </figure>
+        </div>
+        <dl>
+          <div><dt>Test records</dt><dd>200</dd></div>
+          <div><dt>Accuracy</dt><dd>87%</dd></div>
+          <div><dt>Approval F1</dt><dd>0.79</dd></div>
+        </dl>
+        <section>
+          <h2><small>01</small>What went into the prediction?</h2>
+          <p>I used Python and pandas to explore 1,000 loan applications. I compared income, savings,
+          credit scores and debt-to-income ratios across approved and declined applications.
+          The goal was to predict the recorded decision, not whether a borrower would repay the loan.</p>
+        </section>
+        <section>
+          <h2><small>02</small>Turning the data into features</h2>
+          <p>I encoded categorical values, applied a log transform to income to reduce skew, and squared
+          credit scores and debt-to-income ratios to capture nonlinear relationships. Using the same
+          80/20 split, I trained logistic regression, Gaussian Naive Bayes and k-nearest neighbors
+          (KNN) in scikit-learn.</p>
+        </section>
+        <section>
+          <h2><small>03</small>Which model worked best?</h2>
+          <p>Logistic regression identified 49 of the 61 approvals. It also predicted approval for
+          14 declined applications. That gave it 77.8% precision and 80.3% recall.</p>
+          <p>Naive Bayes had higher precision (80.4%) but caught only 45 approvals. I chose logistic
+          regression for its balance of precision and recall. Its F1 score of 0.79 led Naive Bayes
+          (0.77) and KNN (0.59).</p>
+        </section>
+        <section>
+          <h2><small>04</small>What I would test next</h2>
+          <p>The difference between the top two models was small on this split. I would repeat the
+          comparison with cross-validation, fit preprocessing inside each training fold and check
+          whether error rates differ across applicant groups.</p>
+        </section>
+      </article>
+      <nav>
+        <a href="/#contact">Contact Ronak</a
+        ><a href="/projects/employee-turnover-prediction/"><small>Next project</small>Employee Turnover Prediction →</a>
+      </nav>
+    </main>
+  </body>
+</html>
