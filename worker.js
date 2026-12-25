@@ -32,6 +32,34 @@ async function notify(e, t) {
     )
   await Promise.allSettled(tasks)
 }
+// The destination is fixed. Never accept forwarding options from visitors.
+async function forwardContact([name, email, subject, message]) {
+  const site = 'https://ronakagarwal.tech'
+  try {
+    const response = await fetch('https://formsubmit.co/ajax/ronakagarwal9772@gmail.com', {
+      method: 'POST',
+      headers: {
+        Accept: 'application/json',
+        'Content-Type': 'application/json',
+        Origin: site,
+        Referer: site + '/',
+      },
+      body: JSON.stringify({
+        name, email, subject, message,
+        _subject: '[Portfolio] ' + subject,
+        _captcha: 'false',
+      }),
+      signal: AbortSignal.timeout(15000),
+    })
+    const result = await response.json().catch(() => null)
+    if (response.ok && (result?.success === true || result?.success === 'true')) return true
+    console.error('Contact email declined', response.status, /activation/i.test(result?.message || '') ? 'activation' : 'provider')
+  } catch {
+    console.error('Contact email service unreachable')
+  }
+  return false
+}
+
 export default {
   async fetch(req, e, ctx) {
     const p = new URL(req.url).pathname.slice(5),
@@ -64,6 +92,8 @@ export default {
       )
       if (a.some((v, i) => !v || v.length > [80, 254, 150, 4000][i]) || !/^\S+@[^@\s]+\.\S+$/.test(a[1]))
         return json(false, 400)
+      if (a.slice(0, 3).some(value => /[\x00-\x1f\x7f]/.test(value)) ||
+          !/^[^@\s,;<>]+@[^@\s,;<>]+\.[^@\s,;<>]+$/.test(a[1])) return json(false, 400)
       const now = Date.now(),
         fp = await crypto.subtle.digest(
           'SHA-256',
@@ -79,7 +109,8 @@ export default {
         fp,
         now - 600000,
       ).run()
-      return r.meta.changes ? json(true) : json(false, 429)
+      if (!r.meta.changes) return json(false, 429)
+      return (await forwardContact(a)) ? json(true) : json(false, 503)
     }
     return json(false, 404)
   },

@@ -158,7 +158,7 @@ try {
         body: JSON.stringify(data),
       })
       if (r.ok && (await r.json()) === true) {
-        status.textContent = 'Thanks! Your message has been received.'
+        status.textContent = 'Thanks! Your message was sent for email delivery.'
         play(
           send.querySelector('svg'),
           [
@@ -188,6 +188,13 @@ try {
           1150,
         )
         form.reset()
+      } else if (r.status === 503) {
+        const direct = document.createElement('a')
+        direct.href = 'mailto:ronakagarwal9772@gmail.com?subject=' + encodeURIComponent(data.subject) +
+          '&body=' + encodeURIComponent(data.body + '\n\n' + data.sender + ' (' + data.email + ')')
+        direct.textContent = 'Email Ronak directly'
+        direct.style.textDecoration = 'underline'
+        status.replaceChildren('Saved, but email delivery could not be confirmed. ', direct)
       } else
         status.textContent =
           r.status === 429
