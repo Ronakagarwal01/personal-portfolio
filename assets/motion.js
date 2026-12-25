@@ -141,12 +141,17 @@ try {
   const form = one('#message'),
     send = form.querySelector('button'),
     status = form.querySelector('[role=status]')
+  let lastSent, lastSentAt
   form.onsubmit = async (e) => {
     e.preventDefault()
     if (send.disabled) return
     const data = Object.fromEntries(new FormData(form))
     if (Object.values(data).some((value) => !value.trim())) {
       status.textContent = 'Please complete all four fields.'
+      return
+    }
+    if (lastSent === JSON.stringify(data) && Date.now() - lastSentAt < 600000) {
+      status.textContent = 'This message was already submitted.'
       return
     }
     send.disabled = true
@@ -157,7 +162,26 @@ try {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
       })
-      if (r.ok && (await r.json()) === true) {
+      let accepted = r.ok && (await r.json()) === true
+      // If the relay failed, submit from the visitor's browser after server validation.
+      if (r.status === 503) {
+        try {
+          const fallback = await fetch('https://formsubmit.co/ajax/ronakagarwal9772@gmail.com', {
+            method: 'POST',
+            headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              name: data.sender, email: data.email, subject: data.subject, message: data.body,
+              _subject: '[Portfolio] ' + data.subject, _captcha: 'false',
+            }),
+            signal: AbortSignal.timeout(15000),
+          })
+          const result = await fallback.json()
+          accepted = fallback.ok && (result.success === true || result.success === 'true')
+        } catch { /* Keep the draft and offer direct email below. */ }
+      }
+      if (accepted) {
+        lastSent = JSON.stringify(data)
+        lastSentAt = Date.now()
         status.textContent = 'Thanks! Your message was sent for email delivery.'
         play(
           send.querySelector('svg'),
@@ -188,18 +212,19 @@ try {
           1150,
         )
         form.reset()
-      } else if (r.status === 503) {
+      } else if (r.status === 503 || r.status === 429) {
         const direct = document.createElement('a')
         direct.href = 'mailto:ronakagarwal9772@gmail.com?subject=' + encodeURIComponent(data.subject) +
           '&body=' + encodeURIComponent(data.body + '\n\n' + data.sender + ' (' + data.email + ')')
         direct.textContent = 'Email Ronak directly'
         direct.style.textDecoration = 'underline'
-        status.replaceChildren('Saved, but email delivery could not be confirmed. ', direct)
+        const seconds = Number(r.headers.get('Retry-After')) || 30
+        status.replaceChildren(r.status === 429
+          ? `Please try again in ${seconds} seconds or `
+          : 'Message saved. Email not confirmed. Retry in 30 seconds or ', direct)
       } else
         status.textContent =
-          r.status === 429
-            ? 'Please wait ten minutes before sending again.'
-            : r.status === 400
+          r.status === 400
               ? 'Check your details and try again.'
               : 'Could not send. Please try again or email me.'
     } catch {

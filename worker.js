@@ -101,16 +101,38 @@ export default {
             fingerprintSalt + req.headers.get('CF-Connecting-IP') + Math.floor(now / 86400000),
           ),
         )
+      const since = now - 600000
+      const match = 'fingerprint=? AND created>? AND sender=? AND email=? AND subject=? AND body=?'
+      const params = [fp, since, ...a]
+      const wait = (until) => Response.json(false, {
+        status: 429,
+        headers: { 'Retry-After': String(Math.max(1, Math.ceil((until - now) / 1000))), 'Cache-Control': 'no-store' },
+      })
+      // Reserve a single send, even when two identical requests arrive together.
       const r = await sql(
-        'INSERT INTO messages(created,sender,email,subject,body,fingerprint) SELECT ?,?,?,?,?,? WHERE (SELECT count(*) FROM messages WHERE fingerprint=? AND created>?)<5',
-        now,
-        ...a,
-        fp,
-        fp,
-        now - 600000,
+        `INSERT INTO messages(created,sender,email,subject,body,fingerprint,delivery,attempted)
+         SELECT ?,?,?,?,?,?,'sending',? WHERE NOT EXISTS (SELECT 1 FROM messages WHERE ${match} AND delivery!='legacy')
+         AND (SELECT count(*) FROM messages WHERE fingerprint=? AND created>? AND delivery!='legacy')<5`,
+        now, ...a, fp, now, ...params, fp, since,
       ).run()
-      if (!r.meta.changes) return json(false, 429)
-      return (await forwardContact(a)) ? json(true) : json(false, 503)
+      let id = r.meta.last_row_id
+      if (!r.meta.changes) {
+        const prior = await sql(`SELECT id,delivery,attempted FROM messages WHERE ${match} AND delivery!='legacy' LIMIT 1`, ...params).first()
+        if (!prior) {
+          const first = await sql("SELECT min(created) AS t FROM messages WHERE fingerprint=? AND created>? AND delivery!='legacy'", fp, since).first()
+          return wait((first?.t || now) + 600000)
+        }
+        if (prior.delivery === 'accepted') return json(true)
+        id = prior.id
+        const retry = await sql(
+          "UPDATE messages SET attempted=?,delivery='sending' WHERE id=? AND attempted<=? AND delivery!='accepted'",
+          now, id, now - 30000,
+        ).run()
+        if (!retry.meta.changes) return wait(prior.attempted + 30000)
+      }
+      const sent = await forwardContact(a)
+      await sql('UPDATE messages SET delivery=? WHERE id=? AND attempted=?', sent ? 'accepted' : 'unconfirmed', id, now).run()
+      return sent ? json(true) : json(false, 503)
     }
     return json(false, 404)
   },

@@ -5,7 +5,9 @@ CREATE TABLE IF NOT EXISTS messages (
   email TEXT NOT NULL,
   subject TEXT NOT NULL,
   body TEXT NOT NULL,
-  fingerprint BLOB NOT NULL
+  fingerprint BLOB NOT NULL,
+  delivery TEXT DEFAULT 'legacy',
+  attempted INTEGER DEFAULT 0
 );
 
 CREATE INDEX IF NOT EXISTS messages_by_sender_time ON messages (fingerprint, created);
