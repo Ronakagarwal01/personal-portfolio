@@ -7,3 +7,5 @@
   Cache-Control: public, max-age=604800
 /dm-sans.woff2
   Cache-Control: public, max-age=2592000
+/Ronak_Agarwal.pdf
+  Content-Disposition: attachment; filename="Ronak_Agarwal.pdf"
