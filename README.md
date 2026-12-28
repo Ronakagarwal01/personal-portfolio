@@ -58,3 +58,4 @@ npx wrangler deploy --config wrangler.jsonc
 - For databases created before engagement tracking, apply `migrate-engagement.sql` once. Fresh installations use `schema.sql`.
 - To review daily counts in D1, run `SELECT day,event,total FROM activity ORDER BY day DESC,event;`. A résumé click measures intent. A contact acceptance records a provider response and does not confirm inbox delivery.
 - Visitors can enable Google Analytics in Analytics preferences. Forks should replace the measurement ID and production host in `assets/measure.js`.
+Run `node bundle-home.mjs` after editing homepage styles and increment the home.css version in assets/index.html.

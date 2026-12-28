@@ -114,7 +114,7 @@ export default {
       )
         return json(false, 403)
       const d = await req.json().catch(() => null)
-      if (d?.website || !req.headers.get('Content-Type')?.includes('application/json')) return json(false, 400)
+      if (d?.website || /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(d?.body || '') || !req.headers.get('Content-Type')?.includes('application/json')) return json(false, 400)
       const a = ['sender', 'email', 'subject', 'body'].map((k) =>
         typeof d?.[k] === 'string' ? d[k].trim() : '',
       )

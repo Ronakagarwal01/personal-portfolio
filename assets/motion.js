@@ -160,6 +160,7 @@ try {
     status.textContent = 'Sending…'
     try {
       const r = await fetch('/api/message', {
+          signal: AbortSignal.timeout(20000),
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'X-Contact-Version': '2' },
         body: JSON.stringify(data),
@@ -167,7 +168,7 @@ try {
       const response = await r.json().catch(() => null)
       let accepted = r.ok && response === true
       // If the relay failed, submit from the visitor's browser after server validation.
-      if (r.status === 202 || r.status === 503) {
+      if (r.status === 202 && response?.receipt) {
         try {
           const fallback = await fetch('https://formsubmit.co/ajax/ronakagarwal9772@gmail.com', {
             method: 'POST',
