@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
+    <script src="/appearance.js?v=1"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>What 87% accuracy hides in a loan approval model | Ronak Agarwal</title>
+    <meta name="description" content="I compared two classifiers that were one correct prediction apart. Counting the errors showed why they behaved differently.">
+    <link rel="canonical" href="https://ronakagarwal.tech/notes/precision-recall/">
+    <link rel="icon" href="/favicon.png">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="What 87% accuracy hides in a loan approval model">
+    <meta property="og:url" content="https://ronakagarwal.tech/notes/precision-recall/">
+    <meta property="og:description" content="I compared two classifiers that were one correct prediction apart. Counting the errors showed why they behaved differently.">
+    <meta property="og:image" content="https://ronakagarwal.tech/projects/creditwise-loan-approval/share.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "What 87% accuracy hides in a loan approval model", "description": "I compared two classifiers that were one correct prediction apart. Counting the errors showed why they behaved differently.", "url": "https://ronakagarwal.tech/notes/precision-recall/", "image": "https://ronakagarwal.tech/projects/creditwise-loan-approval/share.jpg", "author": {"@type": "Person", "name": "Ronak Agarwal", "url": "https://ronakagarwal.tech/"}}</script>
+    <link rel="stylesheet" href="/projects/notes.css">
+    <link rel="stylesheet" href="/experience.css?v=2">
+    <script defer src="/experience.js?v=1"></script>
+    <link rel="stylesheet" href="/enhance.css" />
+    <script defer src="/measure.js"></script>
+  </head>
+  <body>
+    <header><a class="brand" href="/">RA<span>.</span></a><a href="/#work">← All projects</a></header>
+    <main><article><div style="padding:5vw 0"><small>ML notebook · <a href="/#about">Ronak Agarwal</a></small>
+    <h1>What 87% accuracy hides in a loan approval model</h1><p>I compared two classifiers that were one correct prediction apart. Counting the errors showed why they behaved differently.</p></div><section><h2><small>01</small>Start with the decisions</h2><p>In my CreditWise test set, 61 of 200 applications were marked approved. A model that predicted a decline every time would get 139 decisions right, or 69.5% accuracy. It would miss all 61 approvals. That makes accuracy alone a poor guide to how well a model identifies approvals.</p></section>
+<section><h2><small>02</small>Rebuild the confusion matrix</h2><p>Logistic regression caught 49 approvals and missed 12. It predicted 14 approvals for applications marked declined, leaving 125 correctly predicted declines. Add 49 and 125, then divide by 200. That gives the 87% headline figure.</p></section>
+<section><h2><small>03</small>Ask two different questions</h2><p>How often was a predicted approval correct? Precision was 49 out of 63, or 77.8%. How many recorded approvals did the model catch? Recall was 49 out of 61, or 80.3%. The denominators explain why these scores differ even though both start with the same 49 cases.</p></section>
+<section><h2><small>04</small>Compare the errors</h2><p>Naive Bayes identified 45 approvals with 11 false positives. Switching to logistic regression caught four more approvals but added three false positives. That is just one extra correct prediction overall. I would repeat this comparison across multiple splits before drawing a stronger conclusion. These labels describe past decisions, not repayment outcomes.</p></section>
+</article>
+    <nav><a href="/#contact">Contact Ronak</a><a href="/projects/creditwise-loan-approval/"><small>Related project</small>CreditWise →</a></nav></main>
+  </body>
+</html>

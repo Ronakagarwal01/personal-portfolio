@@ -5,3 +5,5 @@ https://ronakagarwal.tech/projects/movie-recommendation-system/
 https://ronakagarwal.tech/projects/creditwise-loan-approval/
 https://ronakagarwal.tech/projects/employee-turnover-prediction/
 https://ronakagarwal.tech/hackathons/
+https://ronakagarwal.tech/notes/precision-recall/
+https://ronakagarwal.tech/notes/rag-retrieval/

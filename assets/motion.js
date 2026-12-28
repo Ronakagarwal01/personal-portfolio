@@ -146,6 +146,8 @@ try {
     e.preventDefault()
     if (send.disabled) return
     const data = Object.fromEntries(new FormData(form))
+    if (data.website) return
+    delete data.website
     if (Object.values(data).some((value) => !value.trim())) {
       status.textContent = 'Please complete all four fields.'
       return
@@ -159,12 +161,13 @@ try {
     try {
       const r = await fetch('/api/message', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', 'X-Contact-Version': '2' },
         body: JSON.stringify(data),
       })
-      let accepted = r.ok && (await r.json()) === true
+      const response = await r.json().catch(() => null)
+      let accepted = r.ok && response === true
       // If the relay failed, submit from the visitor's browser after server validation.
-      if (r.status === 503) {
+      if (r.status === 202 || r.status === 503) {
         try {
           const fallback = await fetch('https://formsubmit.co/ajax/ronakagarwal9772@gmail.com', {
             method: 'POST',
@@ -180,6 +183,8 @@ try {
         } catch { /* Keep the draft and offer direct email below. */ }
       }
       if (accepted) {
+        if (response?.receipt) fetch('/api/receipt', {method:'POST',body:response.receipt,keepalive:true}).catch(()=>{})
+        window.dispatchEvent(new Event('contact-accepted'))
         lastSent = JSON.stringify(data)
         lastSentAt = Date.now()
         status.textContent = 'Thanks! Your message was sent for email delivery.'
@@ -212,7 +217,7 @@ try {
           1150,
         )
         form.reset()
-      } else if (r.status === 503 || r.status === 429) {
+      } else if ([202,503,429].includes(r.status)) {
         const direct = document.createElement('a')
         direct.href = 'mailto:ronakagarwal9772@gmail.com?subject=' + encodeURIComponent(data.subject) +
           '&body=' + encodeURIComponent(data.body + '\n\n' + data.sender + ' (' + data.email + ')')

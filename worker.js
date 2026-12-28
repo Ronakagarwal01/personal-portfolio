@@ -49,7 +49,7 @@ async function forwardContact([name, email, subject, message]) {
         _subject: '[Portfolio] ' + subject,
         _captcha: 'false',
       }),
-      signal: AbortSignal.timeout(15000),
+      signal: AbortSignal.timeout(6500),
     })
     const result = await response.json().catch(() => null)
     if (response.ok && (result?.success === true || result?.success === 'true')) return true
@@ -67,11 +67,32 @@ export default {
       url.protocol = 'https:'
       return Response.redirect(url.href, 301)
     }
-    if (!url.pathname.startsWith('/api/')) return e.ASSETS.fetch(req)
+    if (!url.pathname.startsWith('/api/')) {
+      if (/^\/(?:wp-|xmlrpc\.php|\.git(?:\/|$)|\.env(?:\.|$)|.*\.php$)/i.test(url.pathname))
+        return new Response(null, {status: 404, headers: {'Cache-Control': 'public, max-age=3600'}})
+      return e.ASSETS.fetch(req)
+    }
     const p = url.pathname.slice(5),
       post = req.method === 'POST',
       sql = (q, ...args) => e.DB.prepare(q).bind(...args),
       json = (v, s = 200) => Response.json(v, { status: s, headers: { 'Cache-Control': 'no-store' } })
+    if (post && req.headers.get('Origin') !== url.origin) return json(false, 403)
+    if (p === 'event' && post) {
+      if (Number(req.headers.get('Content-Length')) > 80) return json(false, 400)
+      const name = await req.text()
+      if (!/^(resume_click|linkedin_click|github_click|whatsapp_click|project_open|article_open|contact_accepted)$/.test(name))
+        return json(false, 400)
+      await sql('INSERT INTO activity(day,event,total) VALUES(?,?,1) ON CONFLICT(day,event) DO UPDATE SET total=total+1',
+        new Date(Date.now()+19800000).toISOString().slice(0,10), name).run()
+      return json(true)
+    }
+    if (p === 'receipt' && post) {
+      if (Number(req.headers.get('Content-Length')) > 80) return json(false,400)
+      const receipt = await req.text()
+      if (!/^[a-f0-9-]{36}$/.test(receipt)) return json(false,400)
+      await sql("UPDATE messages SET delivery='browser_accepted',receipt=NULL WHERE receipt=? AND delivery='unconfirmed' AND attempted>?",receipt,Date.now()-120000).run()
+      return json(true)
+    }
     if (p === 'visit' && post) {
       if (req.headers.get('Origin') !== new URL(req.url).origin) return json(false, 403)
       const now = Date.now()
@@ -93,6 +114,7 @@ export default {
       )
         return json(false, 403)
       const d = await req.json().catch(() => null)
+      if (d?.website || !req.headers.get('Content-Type')?.includes('application/json')) return json(false, 400)
       const a = ['sender', 'email', 'subject', 'body'].map((k) =>
         typeof d?.[k] === 'string' ? d[k].trim() : '',
       )
@@ -128,17 +150,19 @@ export default {
           const first = await sql("SELECT min(created) AS t FROM messages WHERE fingerprint=? AND created>? AND delivery!='legacy'", fp, since).first()
           return wait((first?.t || now) + 600000)
         }
-        if (prior.delivery === 'accepted') return json(true)
+        if (['accepted','browser_accepted'].includes(prior.delivery)) return json(true)
         id = prior.id
         const retry = await sql(
-          "UPDATE messages SET attempted=?,delivery='sending' WHERE id=? AND attempted<=? AND delivery!='accepted'",
+          "UPDATE messages SET attempted=?,delivery='sending' WHERE id=? AND attempted<=? AND delivery NOT IN ('accepted','browser_accepted')",
           now, id, now - 30000,
         ).run()
         if (!retry.meta.changes) return wait(prior.attempted + 30000)
       }
       const sent = await forwardContact(a)
-      await sql('UPDATE messages SET delivery=? WHERE id=? AND attempted=?', sent ? 'accepted' : 'unconfirmed', id, now).run()
-      return sent ? json(true) : json(false, 503)
+      const receipt = sent ? null : crypto.randomUUID()
+      await sql('UPDATE messages SET delivery=?,receipt=? WHERE id=? AND attempted=?', sent ? 'accepted' : 'unconfirmed', receipt, id, now).run()
+      if (sent) return json(true)
+      return req.headers.get('X-Contact-Version') === '2' ? json({receipt},202) : json(false,503)
     }
     return json(false, 404)
   },

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
+    <script src="/appearance.js?v=1"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Did the assistant find the right passage? | Ronak Agarwal</title>
+    <meta name="description" content="When a video assistant gets an answer wrong, I first check the transcript passages it received. Here is a small test you can run before changing the prompt.">
+    <link rel="canonical" href="https://ronakagarwal.tech/notes/rag-retrieval/">
+    <link rel="icon" href="/favicon.png">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Did the assistant find the right passage?">
+    <meta property="og:url" content="https://ronakagarwal.tech/notes/rag-retrieval/">
+    <meta property="og:description" content="When a video assistant gets an answer wrong, I first check the transcript passages it received. Here is a small test you can run before changing the prompt.">
+    <meta property="og:image" content="https://ronakagarwal.tech/projects/youtube-rag-assistant/share.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Did the assistant find the right passage?", "description": "When a video assistant gets an answer wrong, I first check the transcript passages it received. Here is a small test you can run before changing the prompt.", "url": "https://ronakagarwal.tech/notes/rag-retrieval/", "image": "https://ronakagarwal.tech/projects/youtube-rag-assistant/share.jpg", "author": {"@type": "Person", "name": "Ronak Agarwal", "url": "https://ronakagarwal.tech/"}}</script>
+    <link rel="stylesheet" href="/projects/notes.css">
+    <link rel="stylesheet" href="/experience.css?v=2">
+    <script defer src="/experience.js?v=1"></script>
+    <link rel="stylesheet" href="/enhance.css" />
+    <script defer src="/measure.js"></script>
+  </head>
+  <body>
+    <header><a class="brand" href="/">RA<span>.</span></a><a href="/#work">← All projects</a></header>
+    <main><article><div style="padding:5vw 0"><small>ML notebook · <a href="/#about">Ronak Agarwal</a></small>
+    <h1>Did the assistant find the right passage?</h1><p>When a video assistant gets an answer wrong, I first check the transcript passages it received. Here is a small test you can run before changing the prompt.</p></div><section><h2><small>01</small>Choose a question with evidence</h2><p>Imagine a lecture that introduces gradient descent early on and explains the learning rate much later. Ask what happens when the learning rate is too large. Before running the assistant, mark the sentence that actually explains overshooting. A definition of gradient descent alone is not enough.</p></section>
+<section><h2><small>02</small>Look at the four results</h2><p>My assistant splits captions into chunks of up to 800 characters with up to 200 characters of overlap. FAISS retrieves four passages per question. Read those four passages without looking at the generated answer. Could you answer the question from them? If the evidence is missing, changing the answer prompt cannot restore it.</p></section>
+<section><h2><small>03</small>Count evidence, not keywords</h2><p>For a small evaluation, write ten questions with known answers. Mark a hit if at least one of the four retrieved passages contains the evidence. Eight hits would give an 80% hit rate at four. This is an example calculation, not a measured score for my assistant.</p></section>
+<section><h2><small>04</small>Test the boundary</h2><p>Try a paraphrase, a question whose answer crosses two chunks, and a question the speaker never addresses. Keep the questions fixed while changing overlap. If nearly identical passages occupy all four slots, try removing duplicates before increasing the number of results.</p></section>
+</article>
+    <nav><a href="/#contact">Contact Ronak</a><a href="/projects/youtube-rag-assistant/"><small>Related project</small>YouTube RAG Assistant →</a></nav></main>
+  </body>
+</html>

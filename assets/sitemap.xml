@@ -40,4 +40,6 @@
       <image:loc>https://ronakagarwal.tech/jec.jpg</image:loc>
     </image:image>
   </url>
+  <url><loc>https://ronakagarwal.tech/notes/precision-recall/</loc></url>
+  <url><loc>https://ronakagarwal.tech/notes/rag-retrieval/</loc></url>
 </urlset>

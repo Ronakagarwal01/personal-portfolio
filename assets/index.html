@@ -7,7 +7,21 @@
         navigation: auto;
       }
     </style>
-    <script src="/appearance.js?v=1"></script>
+    <script>// Resolve saved preferences before the browser paints the first frame.
+;(() => {
+  const root = document.documentElement
+  let reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+  try {
+    if (localStorage.getItem('portfolio-theme') === 'dark') root.dataset.theme = 'dark'
+    reduced ||= localStorage.getItem('portfolio-motion') === 'off'
+    if (!reduced && location.pathname === '/' && !location.hash && !sessionStorage.getItem('ra-intro')) {
+      root.dataset.intro = 'play'
+      sessionStorage.setItem('ra-intro', '1')
+    }
+  } catch {}
+  if (reduced) root.dataset.motion = 'off'
+})()
+</script>
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Ronak Agarwal | AI/ML Developer in Jaipur, India</title>
     <link rel="canonical" href="https://ronakagarwal.tech/" />
@@ -109,12 +123,14 @@
       }
     </script>
     <link rel="preload" as="font" type="font/woff2" href="/dm-sans.woff2" crossorigin />
-    <link rel="preload" as="image" href="/ronak.jpg" />
+    <link rel="preload" as="image" fetchpriority="high" href="/portrait.webp" />
     <link rel="stylesheet" href="/style.css?v=28" />
     <link rel="stylesheet" href="/gallery.css?v=18" />
     <link rel="stylesheet" href="/project-motion.css?v=20" />
     <link rel="stylesheet" href="/experience.css?v=2" />
     <script defer src="/experience.js?v=1"></script>
+    <link rel="stylesheet" href="/enhance.css" />
+    <script defer src="/measure.js"></script>
   </head>
   <body id="home">
     <div class="arrival" aria-hidden="true"><span class="ra">RA</span></div>
@@ -325,7 +341,7 @@
                   />
                 </clipPath>
               </defs>
-              <image href="/ronak.jpg" width="1307" height="1203" clip-path="url(#portrait-cut)" />
+              <image href="/portrait.webp" x="462" y="460" width="512" height="512" clip-path="url(#portrait-cut)" />
             </svg>
           </div>
           <button
@@ -639,7 +655,7 @@
             </ul>
           </div>
           <a href="/certificates/0.jpg" target="_blank" rel="noopener"
-            ><img src="/certificates/0.jpg" alt="Ronak Agarwal’s Ooglesoft internship certificate" />View
+            ><img loading="lazy" decoding="async" src="/certificates/0.jpg" alt="Ronak Agarwal’s Ooglesoft internship certificate" />View
             certificate ↗</a
           >
         </div>
@@ -657,7 +673,7 @@
             </ul>
           </div>
           <a href="/certificates/8.jpg" target="_blank" rel="noopener"
-            ><img
+            ><img loading="lazy" decoding="async"
               src="/certificates/8.jpg"
               alt="Geospatial Intelligence Hackathon management recognition"
             />View certificate ↗</a
@@ -669,7 +685,7 @@
         <h2>Selected projects<i>.</i></h2>
         <div class="card project-feature">
           <div class="project-stage">
-            <div class="project-cover">
+            <a class="project-cover" href="/projects/youtube-rag-assistant/" aria-label="Read the YouTube RAG Assistant case study">
               <img
                 src="/video-search.svg"
                 alt="A video transcript explains how a model learns from errors."
@@ -677,7 +693,7 @@
                 width="1152"
                 height="648"
               />
-            </div>
+            </a>
           </div>
           <div class="project-copy">
             <ul class="project-stack" aria-label="Technologies">
@@ -692,8 +708,7 @@
               <a
                 class="case-link"
                 href="/projects/youtube-rag-assistant/"
-                aria-label="How video search works — YouTube RAG Assistant case study"
-                >How video search works →</a
+                aria-label="View project — YouTube RAG Assistant">View project →</a
               >
             </p>
             <a
@@ -737,7 +752,7 @@
         </div>
         <div class="grid">
           <div class="card">
-            <div class="project-cover">
+            <a class="project-cover" href="/projects/creditwise-loan-approval/" aria-label="Read the CreditWise Loan Approval case study">
               <img
                 src="/creditwise.svg"
                 alt="CreditWise model comparison by F1 score"
@@ -745,7 +760,7 @@
                 width="1152"
                 height="648"
               />
-            </div>
+            </a>
             <small>Python · pandas · scikit-learn</small>
             <h3>CreditWise Loan Approval</h3>
             <p>
@@ -754,8 +769,7 @@
               <a
                 class="case-link"
                 href="/projects/creditwise-loan-approval/"
-                aria-label="How I predicted loan approvals — CreditWise case study"
-                >How I predicted loan approvals →</a
+                aria-label="View project — CreditWise">View project →</a
               >
             </p>
             <a
@@ -797,7 +811,7 @@
             ></a>
           </div>
           <div class="card">
-            <div class="project-cover">
+            <a class="project-cover" href="/projects/employee-turnover-prediction/" aria-label="Read the Employee Turnover Prediction case study">
               <img
                 src="/turnover.svg"
                 alt="L1 logistic regression correctly classified 235 of 270 test records"
@@ -805,7 +819,7 @@
                 width="1152"
                 height="648"
               />
-            </div>
+            </a>
             <small>Python · Pandas · scikit-learn</small>
             <h3>Employee Turnover Prediction</h3>
             <p>
@@ -813,8 +827,7 @@
               <a
                 class="case-link"
                 href="/projects/employee-turnover-prediction/"
-                aria-label="Compare the three models — Employee Turnover Prediction case study"
-                >Compare the three models →</a
+                aria-label="View project — Employee Turnover Prediction">View project →</a
               >
             </p>
             <a
@@ -856,7 +869,7 @@
             ></a>
           </div>
           <div class="card">
-            <div class="project-cover">
+            <a class="project-cover" href="/projects/movie-recommendation-system/" aria-label="Read the Movie Recommendation System case study">
               <img
                 src="/movie.webp"
                 alt="Movie recommendations based on Dune"
@@ -864,7 +877,7 @@
                 width="1152"
                 height="648"
               />
-            </div>
+            </a>
             <small>Streamlit · Python · TMDB</small>
             <h3>Movie Recommendation System</h3>
             <p>
@@ -873,8 +886,7 @@
               <a
                 class="case-link"
                 href="/projects/movie-recommendation-system/"
-                aria-label="How movies are ranked — Movie Recommendation System case study"
-                >How movies are ranked →</a
+                aria-label="View project — Movie Recommendation System">View project →</a
               >
             </p>
             <a
@@ -916,7 +928,7 @@
             ></a>
           </div>
           <div class="card">
-            <div class="project-cover">
+            <a class="project-cover" href="/projects/house-price-prediction/" aria-label="Read the House Price Prediction case study">
               <img
                 src="/house-price.svg"
                 alt="House and a chart of median sale prices by construction decade"
@@ -924,7 +936,7 @@
                 width="1152"
                 height="648"
               />
-            </div>
+            </a>
             <small>Python · Pandas · scikit-learn</small>
             <h3>House Price Prediction</h3>
             <p>
@@ -933,8 +945,7 @@
               <a
                 class="case-link"
                 href="/projects/house-price-prediction/"
-                aria-label="See the regression results — House Price Prediction case study"
-                >See the regression results →</a
+                aria-label="View project — House Price Prediction">View project →</a
               >
             </p>
             <a
@@ -976,6 +987,11 @@
             ></a>
           </div>
         </div>
+        <aside class="reading" aria-label="Technical articles">
+          <h3>From my ML notebook<i>.</i></h3>
+          <a href="/notes/precision-recall/">What 87% accuracy hides in a loan approval model →</a>
+          <a href="/notes/rag-retrieval/">How to check whether a video assistant found the right passage →</a>
+        </aside>
       </section>
       <section id="skills">
         <div class="skill-intro">
@@ -1929,6 +1945,7 @@
           </div>
           <form id="message" method="post" action="/api/message">
             <h3>Send a Message</h3>
+            <label class="trap" aria-hidden="true">Leave blank<input name="website" tabindex="-1" autocomplete="off" /></label>
             <small>Messages are saved and forwarded to Ronak via FormSubmit.</small>
             <div class="sender-row">
               <label
@@ -2073,9 +2090,9 @@
         </div>
       </footer>
     </main>
-    <script src="/motion.js?v=27"></script>
-    <script src="/network.js?v=1"></script>
-    <script src="/gallery.js?v=18"></script>
+    <script src="/motion.js?v=28"></script>
+    <script defer src="/network.js?v=1"></script>
+    <script defer src="/gallery.js?v=18"></script>
     <script src="/orbit.js?v=18"></script>
     <script src="/project-motion.js?v=21"></script>
   </body>

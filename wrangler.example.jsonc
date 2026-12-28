@@ -13,7 +13,8 @@
       "/hackathons*",
       "/favicon*",
       "/sitemap*",
-      "/robots.txt"
+      "/robots.txt",
+      "/notes/*"
     ]
   },
   "d1_databases": [
