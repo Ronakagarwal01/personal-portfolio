@@ -62,7 +62,13 @@ async function forwardContact([name, email, subject, message]) {
 
 export default {
   async fetch(req, e, ctx) {
-    const p = new URL(req.url).pathname.slice(5),
+    const url = new URL(req.url)
+    if (url.protocol === 'http:' && url.hostname === 'ronakagarwal.tech') {
+      url.protocol = 'https:'
+      return Response.redirect(url.href, 301)
+    }
+    if (!url.pathname.startsWith('/api/')) return e.ASSETS.fetch(req)
+    const p = url.pathname.slice(5),
       post = req.method === 'POST',
       sql = (q, ...args) => e.DB.prepare(q).bind(...args),
       json = (v, s = 200) => Response.json(v, { status: s, headers: { 'Cache-Control': 'no-store' } })
