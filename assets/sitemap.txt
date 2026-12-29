@@ -7,3 +7,4 @@ https://ronakagarwal.tech/projects/employee-turnover-prediction/
 https://ronakagarwal.tech/hackathons/
 https://ronakagarwal.tech/notes/precision-recall/
 https://ronakagarwal.tech/notes/rag-retrieval/
+https://ronakagarwal.tech/projects/smartcart-customer-segmentation/
