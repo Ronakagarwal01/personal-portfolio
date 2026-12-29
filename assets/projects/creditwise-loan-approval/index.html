@@ -76,71 +76,7 @@
       ><a href="/#work">← All projects</a>
     </header>
     <main>
-      <article>
-        <div class="hero">
-          <div>
-            <small>Binary classification</small>
-            <h1>CreditWise Loan Approval System<span>.</span></h1>
-            <p>
-              Can a model predict which loan applications were approved? I compared three classifiers
-              on the same 200 applications. Logistic regression matched 174 recorded decisions,
-              just one more than Naive Bayes.
-            </p>
-            <div class="actions">
-              <a class="button" href="https://github.com/Ronakagarwal01/CreditWise---Loan-Approval-System"
-                >View code on GitHub ↗</a
-              ><a class="author" href="/#about">By Ronak Agarwal</a>
-            </div>
-          </div>
-          <figure>
-            <img
-              src="/creditwise.svg"
-              width="1152"
-              height="648"
-              alt="F1 scores for logistic regression, Naive Bayes and KNN"
-              fetchpriority="high"
-            />
-          </figure>
-        </div>
-        <dl>
-          <div><dt>Test records</dt><dd>200</dd></div>
-          <div><dt>Accuracy</dt><dd>87%</dd></div>
-          <div><dt>Approval F1</dt><dd>0.79</dd></div>
-        </dl>
-        <section>
-          <h2><small>01</small>What went into the prediction?</h2>
-          <p>I used Python and pandas to explore 1,000 loan applications. I compared income, savings,
-          credit scores and debt-to-income ratios across approved and declined applications.
-          The goal was to predict the recorded decision, not whether a borrower would repay the loan.</p>
-        </section>
-        <section>
-          <h2><small>02</small>Turning the data into features</h2>
-          <p>I encoded categorical values, applied a log transform to income to reduce skew, and squared
-          credit scores and debt-to-income ratios to capture nonlinear relationships. Using the same
-          80/20 split, I trained logistic regression, Gaussian Naive Bayes and k-nearest neighbors
-          (KNN) in scikit-learn.</p>
-        </section>
-        <section>
-          <h2><small>03</small>Which model worked best?</h2>
-          <p>Logistic regression identified 49 of the 61 approvals. It also predicted approval for
-          14 declined applications. That gave it 77.8% precision and 80.3% recall.</p>
-          <p>Naive Bayes had higher precision (80.4%) but caught only 45 approvals. I chose logistic
-          regression for its balance of precision and recall. Its F1 score of 0.79 led Naive Bayes
-          (0.77) and KNN (0.59).</p>
-        </section>
-        <section>
-          <h2><small>04</small>What I would test next</h2>
-          <p>The difference between the top two models was small on this split. I would repeat the
-          comparison with cross-validation, fit preprocessing inside each training fold and check
-          whether error rates differ across applicant groups.</p>
-        </section>
-        <section>
-          <h2>From my ML notebook</h2><p><a href="/notes/precision-recall/">What 87% accuracy hides in a loan approval model →</a></p></section>
-        <section><h2>About the author</h2>
-          <p><a href="/#about">Ronak Agarwal</a> is an AI/ML developer in Jaipur, India.
-          For a related project, see <a href="/projects/employee-turnover-prediction/">how he tested logistic regression on employee turnover</a>.</p>
-        </section>
-      </article>
+      <article><div class="hero"><div><small>Python · pandas · scikit-learn</small><h1>CreditWise Loan Approval<span>.</span></h1><p>Clean missing values, explore loan approval classes and encode categorical features. Standardize training and test data, then compare logistic regression, KNN and Gaussian Naive Bayes with precision, recall and F1.</p><div class="actions"><a class="button" href="https://github.com/Ronakagarwal01/CreditWise---Loan-Approval-System">View code on GitHub ↗</a><a class="author" href="/#about">By Ronak Agarwal</a></div></div><figure><img src="/creditwise.svg" width="1152" height="648" alt="CreditWise Loan Approval project preview" /></figure></div><section><h2><small>01</small>Explore and clean</h2><p>Inspect missing values and class balance with pandas, Matplotlib and Seaborn. Fill numerical gaps with means and categorical gaps with modes.</p></section><section><h2><small>02</small>Prepare features</h2><p>Encode categories with OneHotEncoder and LabelEncoder, split training and test sets and standardize features with StandardScaler.</p></section><section><h2><small>03</small>Compare classifiers</h2><p>Fit LogisticRegression, KNeighborsClassifier with five neighbors and GaussianNB. Evaluate accuracy, precision, recall, F1 and confusion matrices.</p></section><section><h2>About the author</h2><p><a href="/#about">Ronak Agarwal</a> is an AI/ML developer based in Jaipur.</p></section></article>
       <nav>
         <a href="/#contact">Contact Ronak</a
         ><a href="/projects/employee-turnover-prediction/"><small>Next project</small>Employee Turnover Prediction →</a>

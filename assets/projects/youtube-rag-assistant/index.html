@@ -72,77 +72,7 @@
       ><a href="/#work">← All projects</a>
     </header>
     <main>
-      <article>
-        <div class="hero">
-          <div>
-            <small>Retrieval-augmented generation</small>
-            <h1>YouTube RAG Assistant<span>.</span></h1>
-            <p>
-              What did the speaker say about alien civilizations? That was my test question for a notebook
-              that answers questions about a YouTube video using its captions.
-            </p>
-            <div class="actions">
-              <a class="button" href="https://github.com/Ronakagarwal01/Youtube_Rag_Assistant"
-                >View code on GitHub ↗</a
-              ><a class="author" href="/#about">By Ronak Agarwal</a>
-            </div>
-          </div>
-          <figure>
-            <img
-              src="/youtube.webp"
-              width="1152"
-              height="648"
-              alt="A video alongside a question and a transcript-based answer"
-              fetchpriority="high"
-            />
-          </figure>
-        </div>
-        <dl>
-          <div>
-            <dt>Chunk size</dt>
-            <dd>800 characters</dd>
-          </div>
-          <div>
-            <dt>Overlap</dt>
-            <dd>200 characters</dd>
-          </div>
-          <div>
-            <dt>Per question</dt>
-            <dd>4 passages</dd>
-          </div>
-        </dl>
-        <section>
-          <h2><small>01</small>From captions to searchable passages</h2>
-          <p>
-            I fetch the English captions with the YouTube Transcript API and join them into one document. A
-            sentence can cross a caption boundary, so I split the text again with LangChain. Each chunk shares
-            up to 200 characters with its neighbor to keep some of that context.
-          </p>
-        </section>
-        <section>
-          <h2><small>02</small>Finding the answer</h2>
-          <p>
-            I turn the passages into embeddings and index them with FAISS. For each question, I retrieve four
-            similar passages. The prompt asks the language model to use only those passages. In the example
-            above, the answer summarized the speaker’s arguments about extraterrestrial life and how people
-            look for signs of it.
-          </p>
-        </section>
-        <section>
-          <h2><small>03</small>What I would test next</h2>
-          <p>
-            A relevant passage can still leave out a crucial sentence. I’d keep the timestamps alongside each
-            chunk and show the source clip with the answer. I’d also test questions the video never addresses
-            to see when the assistant should say it doesn’t know.
-          </p>
-        </section>
-        <section>
-          <h2>From my ML notebook</h2><p><a href="/notes/rag-retrieval/">Did the assistant find the right passage? →</a></p></section>
-        <section><h2>About the author</h2>
-          <p><a href="/#about">Ronak Agarwal</a> is an AI/ML developer in Jaipur, India.
-          For a related project, see <a href="/projects/movie-recommendation-system/">how he used cosine similarity to recommend movies</a>.</p>
-        </section>
-      </article>
+      <article><div class="hero"><div><small>Python · LangChain · FAISS · Hugging Face</small><h1>YouTube RAG Assistant<span>.</span></h1><p>Fetch YouTube transcripts, split into 800-character chunks with 200-character overlap and embed with all-MiniLM-L6-v2. Retrieve four similar chunks from FAISS and pass context through a LangChain prompt and Hugging Face chat model.</p><div class="actions"><a class="button" href="https://github.com/Ronakagarwal01/Youtube_Rag_Assistant">View code on GitHub ↗</a><a class="author" href="/#about">By Ronak Agarwal</a></div></div><figure><img src="/youtube.webp" width="1152" height="648" alt="YouTube RAG Assistant project preview" /></figure></div><section><h2><small>01</small>Transcript ingestion</h2><p>YouTubeTranscriptApi fetches transcript text. RecursiveCharacterTextSplitter creates overlapping chunks of 800 characters with 200 characters of overlap.</p></section><section><h2><small>02</small>Index and retrieve</h2><p>HuggingFaceEmbeddings uses sentence-transformers/all-MiniLM-L6-v2. FAISS indexes the chunks and the similarity retriever returns four matches.</p></section><section><h2><small>03</small>Generate an answer</h2><p>RunnableParallel and RunnablePassthrough carry context and the question into a prompt. ChatHuggingFace generates a response and StrOutputParser returns text.</p></section><section><h2>About the author</h2><p><a href="/#about">Ronak Agarwal</a> is an AI/ML developer based in Jaipur.</p></section></article>
       <nav>
         <a href="/#contact">Contact Ronak</a
         ><a href="/projects/creditwise-loan-approval/"><small>Next project</small>CreditWise Loan Approval →</a>

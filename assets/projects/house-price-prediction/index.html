@@ -72,77 +72,7 @@
       ><a href="/#work">← All projects</a>
     </header>
     <main>
-      <article>
-        <div class="hero">
-          <div>
-            <small>Linear regression</small>
-            <h1>House Price Prediction<span>.</span></h1>
-            <p>
-              Can a linear model estimate a home’s sale price from its lot area, age and condition? I built a
-              baseline in scikit-learn and found that the biggest challenge was deciding which rows belonged
-              in the test set.
-            </p>
-            <div class="actions">
-              <a class="button" href="https://github.com/Ronakagarwal01/House-Price-Prediction"
-                >View code on GitHub ↗</a
-              ><a class="author" href="/#about">By Ronak Agarwal</a>
-            </div>
-          </div>
-          <figure>
-            <img
-              src="/house-price.svg"
-              width="1152"
-              height="648"
-              alt="House illustration and a chart comparing sale prices across construction decades"
-              fetchpriority="high"
-            />
-          </figure>
-        </div>
-        <dl>
-          <div>
-            <dt>Properties</dt>
-            <dd>2,919</dd>
-          </div>
-          <div>
-            <dt>Known prices</dt>
-            <dd>1,460</dd>
-          </div>
-          <div>
-            <dt>Test split</dt>
-            <dd>25%</dd>
-          </div>
-        </dl>
-        <section>
-          <h2><small>01</small>Preparing property records</h2>
-          <p>
-            I removed the identifier and used one-hot encoding for zoning, lot configuration, building type
-            and exterior material. That lets the regression use categories without treating one building type
-            as numerically larger than another.
-          </p>
-        </section>
-        <section>
-          <h2><small>02</small>Reading the result</h2>
-          <p>
-            The notebook reports an R² of about 0.35. There’s an important caveat. Only 1,460 of the 2,919
-            records have a recorded sale price. I filled the other prices with the overall mean before
-            splitting the data. That put estimated prices into both training and testing, so the score doesn’t
-            measure performance on real sales alone.
-          </p>
-        </section>
-        <section>
-          <h2><small>03</small>A better test</h2>
-          <p>
-            I’d split the 1,460 known sales first and fit the preprocessing steps on the training set alone.
-            I’d compare the model’s mean absolute error with a simple median-price baseline. The other 1,459
-            homes would be candidates for prediction, outside the evaluation set.
-          </p>
-        </section>
-        <section>
-          <h2>About the author</h2>
-          <p><a href="/#about">Ronak Agarwal</a> is an AI/ML developer in Jaipur, India.
-          For a related project, see <a href="/projects/creditwise-loan-approval/">how he prepared income and credit data for CreditWise</a>.</p>
-        </section>
-      </article>
+      <article><div class="hero"><div><small>Python · pandas · scikit-learn</small><h1>House Price Prediction<span>.</span></h1><p>Clean property records and one-hot encode zoning, lot configuration, building type and exterior material. Fit linear regression and evaluate held-out predictions with R², MAE, RMSE and MAPE.</p><div class="actions"><a class="button" href="https://github.com/Ronakagarwal01/House-Price-Prediction">View code on GitHub ↗</a><a class="author" href="/#about">By Ronak Agarwal</a></div></div><figure><img src="/smartcart.svg" width="1152" height="648" alt="House Price Prediction project preview" /></figure></div><section><h2><small>01</small>Clean property data</h2><p>Inspect the CSV with pandas, drop Id, fill missing SalePrice values with the mean and drop remaining incomplete rows.</p></section><section><h2><small>02</small>Encode and train</h2><p>Use get_dummies with drop_first for MSZoning, LotConfig, BldgType and Exterior1st. Split 25% for testing and fit LinearRegression.</p></section><section><h2><small>03</small>Measure errors</h2><p>Calculate R², mean absolute error, root mean squared error and mean absolute percentage error on the test predictions.</p></section><section><h2>About the author</h2><p><a href="/#about">Ronak Agarwal</a> is an AI/ML developer based in Jaipur.</p></section></article>
       <nav>
         <a href="/#contact">Contact Ronak</a
         ><a href="/projects/youtube-rag-assistant/"><small>Next project</small>YouTube RAG Assistant →</a>

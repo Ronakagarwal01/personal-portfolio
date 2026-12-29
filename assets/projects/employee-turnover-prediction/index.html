@@ -76,75 +76,7 @@
       ><a href="/#work">← All projects</a>
     </header>
     <main>
-      <article>
-        <div class="hero">
-          <div>
-            <small>Binary classification</small>
-            <h1>Employee Turnover Prediction<span>.</span></h1>
-            <p>
-              Which model handles employee turnover best? I compared three logistic regression configurations
-              in Python on the same test set. Only three predictions separated the top score from the
-              baseline.
-            </p>
-            <div class="actions">
-              <a class="button" href="https://github.com/Ronakagarwal01/Employee-Turnover-Prediction"
-                >View code on GitHub ↗</a
-              ><a class="author" href="/#about">By Ronak Agarwal</a>
-            </div>
-          </div>
-          <figure>
-            <img
-              src="/turnover.svg"
-              width="1152"
-              height="648"
-              alt="L1 logistic regression correctly classified 235 of 270 test records"
-              fetchpriority="high"
-            />
-          </figure>
-        </div>
-        <dl>
-          <div>
-            <dt>Test records</dt>
-            <dd>270</dd>
-          </div>
-          <div>
-            <dt>L1 accuracy</dt>
-            <dd>87.04%</dd>
-          </div>
-          <div>
-            <dt>Turnover F1</dt>
-            <dd>0.86</dd>
-          </div>
-        </dl>
-        <section>
-          <h2><small>01</small>Setting up the comparison</h2>
-          <p>
-            I separated the turnover label from the input columns in pandas and used scikit-learn to hold out
-            20% of the records. Each model saw the same training examples and faced the same 270 test cases.
-          </p>
-        </section>
-        <section>
-          <h2><small>02</small>What changed with regularization?</h2>
-          <p>
-            The default model and the explicit L2 configuration each classified 232 records correctly
-            (85.93%). The L1 configuration used a different solver and a stronger penalty. It got 235 right.
-            Since several settings changed, this test alone can’t tell me which change caused the improvement.
-          </p>
-        </section>
-        <section>
-          <h2><small>03</small>Looking beyond accuracy</h2>
-          <p>
-            Of the 270 test cases, 125 were labeled as turnover. For that class, the L1 model reached 88%
-            precision and 83% recall. Its F1 score rose from 0.84 to 0.86. I’d repeat the comparison across
-            multiple splits before deciding whether the difference holds up.
-          </p>
-        </section>
-        <section>
-          <h2>About the author</h2>
-          <p><a href="/#about">Ronak Agarwal</a> is an AI/ML developer in Jaipur, India.
-          For a related project, see <a href="/projects/creditwise-loan-approval/">how he compared three classifiers for loan approval</a>.</p>
-        </section>
-      </article>
+      <article><div class="hero"><div><small>Python · pandas · scikit-learn</small><h1>Employee Turnover Prediction<span>.</span></h1><p>Split employee records into training and test sets and compare baseline, L1 and L2 logistic regression. Evaluate predictions with accuracy and classification reports.</p><div class="actions"><a class="button" href="https://github.com/Ronakagarwal01/Employee-Turnover-Prediction">View code on GitHub ↗</a><a class="author" href="/#about">By Ronak Agarwal</a></div></div><figure><img src="/turnover.svg" width="1152" height="648" alt="Employee Turnover Prediction project preview" /></figure></div><section><h2><small>01</small>Split the data</h2><p>Load employee_turnover.csv with pandas, separate Employee_Turnover from predictors and reserve 20% for testing with random_state=42.</p></section><section><h2><small>02</small>Fit regularized models</h2><p>Train baseline logistic regression and compare L1 and L2 configurations using scikit-learn.</p></section><section><h2><small>03</small>Evaluate predictions</h2><p>Loop over the models and print accuracy and classification reports for held-out records.</p></section><section><h2>About the author</h2><p><a href="/#about">Ronak Agarwal</a> is an AI/ML developer based in Jaipur.</p></section></article>
       <nav>
         <a href="/#contact">Contact Ronak</a
         ><a href="/projects/movie-recommendation-system/"><small>Next project</small>Movie Recommendation System →</a>
