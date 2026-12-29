@@ -137,7 +137,7 @@ const update = (pattern, value) => {
   if (!pattern.test(home)) throw Error('Missing homepage section '+pattern)
   home = home.replace(pattern,()=>value)
 }
-update(/<span id="project-count">\d+<\/span>/,`<span id="project-count">${projects.length}</span>`)
+update(/<span id="project-count">\d+(?:<i>\+<\/i>)?<\/span>/,`<span id="project-count">${projects.length}<i>+</i></span>`)
 update(/<!-- projects:start -->[\s\S]*?<!-- projects:end -->/,`<!-- projects:start -->
         <div class="project-list">
 ${projects.map(card).join('\n')}
