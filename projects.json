@@ -20,12 +20,12 @@
     "slug": "creditwise-loan-approval",
     "title": "CreditWise Loan Approval",
     "repo": "CreditWise---Loan-Approval-System",
-    "topic": "Binary classification",
+    "topic": "Supervised learning",
     "cover": "creditwise.svg",
     "alt": "CreditWise F1 scores for logistic regression, Gaussian Naive Bayes and KNN",
-    "summary": "I compared three classifiers on past loan decisions. Logistic regression achieved 87% accuracy and the highest F1 score.",
+    "summary": "I trained three models to predict loan approvals. Logistic regression achieved 87% accuracy on 200 test applications.",
     "description": "Ronak Agarwal compares logistic regression, KNN and Gaussian Naive Bayes on 200 held-out loan applications using precision, recall and F1.",
-    "intro": "Which model best reproduces the approval decisions in a dataset of 1,000 loan applications? I compared three classifiers and examined which approvals each one missed.",
+    "intro": "I used supervised learning to predict whether a loan application would be approved or rejected. Each of the 1,000 applications had a recorded decision, making this a binary classification problem.",
     "facts": [["200","Test applications"],["87%","Best accuracy"],["0.79","Best approval F1"]],
     "sections": [
       ["Compare three classifiers","I trained logistic regression, K-nearest neighbors (KNN) and Gaussian Naive Bayes to predict recorded approval decisions. All three models faced the same 200 test applications."],
@@ -37,17 +37,17 @@
     "slug": "smartcart-customer-segmentation",
     "title": "SmartCart Customer Segmentation",
     "repo": "Smart-Cart-Ecommerce-Customer-Segmentation",
-    "topic": "Customer segmentation",
+    "topic": "Unsupervised learning",
     "cover": "smartcart.svg",
     "alt": "Average spending by Ward cluster, from 165.70 in group 2 to 1,236.59 in group 1",
-    "summary": "I compared K-means and Ward clustering to find spending patterns among 2,236 online shoppers.",
+    "summary": "I grouped 2,236 customers by shopping habits and compared how much they spent and where they shopped.",
     "description": "Ronak Agarwal’s SmartCart project compares K-means and Ward hierarchical clustering across 2,236 e-commerce customers and profiles four shopping segments.",
-    "intro": "Do the most frequent website visitors also spend the most? I compared purchases, spending and website visits across four groups of e-commerce customers.",
+    "intro": "I used unsupervised learning to group 2,236 customers by shopping habits without predefined labels. I then compared spending and the number of online, in-store and catalog purchases across four groups.",
     "facts": [["2,236","Customers analyzed"],["3","PCA components"],["4","Customer segments"]],
     "sections": [
       ["Find patterns in shopping behavior","I used spending across six product categories, purchases by channel and customer history to describe each shopper. Principal component analysis (PCA) reduced the data to three dimensions so I could visualize the groups."],
-      ["Compare two clustering algorithms","I examined how well K-means separated customers at different cluster counts. I then compared four groups from K-means with four from Ward’s hierarchical clustering. I used the Ward groups for the final profiles."],
-      ["More visits didn’t mean more spending","Group 2 averaged 6.66 website visits per month and 165.70 in total spending per customer. Group 1 averaged only 3.58 visits but spent 1,236.59 per customer, about 7.5 times as much. The difference shows why I compared visits with actual purchases."]
+      ["Compare two clustering algorithms","I tried different numbers of groups with K-means, then compared how K-means and Ward’s hierarchical clustering divided customers into four groups. I used the four Ward groups to compare shopping habits."],
+      ["Compare browsing with buying","On average, customers in Group 2 visited the website more often than those in Group 1 but made fewer online purchases. A high visit count alone was a poor guide to which group bought more."]
     ]
   },
   {
