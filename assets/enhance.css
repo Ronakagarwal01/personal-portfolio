@@ -4,13 +4,127 @@
 .ra-privacy button{font:inherit;border:1px solid currentColor;color:inherit;background:transparent;border-radius:24px;padding:9px 14px;cursor:pointer}
 .ra-privacy a{text-decoration:underline}
 .ra-privacy span{display:inline-block;margin:8px;color:inherit}
-#work .card .case-link{display:flex;width:fit-content;margin-top:18px;min-height:44px;align-items:center;padding:9px 18px;background:var(--ink);color:var(--paper);border-radius:30px;font-size:14px;line-height:1.3;transition:background .25s}
-#work .card .case-link:is(:hover,:focus-visible){background:var(--rust);color:var(--paper);text-decoration:none}
-#work .card .pill:after{content:none}
-#work .card .pill{min-height:42px}
-#work a.project-cover{display:block;margin-inline:0}
-#work a.project-cover:focus-visible{outline:3px solid var(--rust);outline-offset:-4px}
-#work .reading{margin-top:36px;border-top:1px solid var(--line);padding:24px 0}
-.reading a{display:block;width:fit-content;padding:9px 0;font-weight:600}
-.reading a:hover,#about .case-link{color:var(--rust)}
 #message .trap{position:absolute;left:-10000px;opacity:0;width:1px;height:1px;overflow:hidden}
+/* One responsive grid for all five case studies. Half columns center an incomplete row. */
+#work .project-list {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: var(--space);
+}
+#work .card {
+  grid-column: span 2;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0 0 var(--inset);
+  --inset: clamp(19px, 1.75vw, 26px);
+}
+@media (min-width: 1081px) {
+  #work .card:nth-child(3n + 1):nth-last-child(2) { grid-column: 2 / span 2 }
+  #work .card:nth-child(3n + 1):last-child { grid-column: 3 / span 2 }
+}
+@media (min-width: 701px) and (max-width: 1080px) {
+  #work .project-list { grid-template-columns: repeat(4, minmax(0, 1fr)) }
+  #work .card:last-child:nth-child(odd) { grid-column: 2 / span 2 }
+}
+@media (max-width: 700px) {
+  #work .project-list { grid-template-columns: minmax(0, 1fr); gap: 22px }
+  #work .card { grid-column: auto }
+}
+#work .project-art { flex: none; width: 100% }
+#work .project-cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #13161a;
+}
+#work .project-cover img { width: 100%; height: 100%; object-fit: contain }
+#work .project-cover:focus-visible { outline-offset: -4px }
+#work .card > small {
+  font-weight: 650;
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: .055em;
+  text-transform: uppercase;
+  margin-block: var(--inset) 8px;
+}
+#work .card > small:before {
+  content: '';
+  width: 16px;
+  height: 2px;
+  background: var(--orange);
+}
+#work .card h3 {
+  font-size: clamp(21px,1.8vw,25px);
+  font-weight: 650;
+  line-height: 1.18;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+#work .card p { margin-block: 12px 22px; line-height: 1.55; font-size: 15px }
+.project-actions {
+  margin: auto var(--inset) 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+#work .card .project-actions a,
+.project-page .code-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: 100%;
+  border-radius: 99px;
+  padding: 12px 20px;
+  min-height: 48px;
+  font: 650 15px/1.25 'DM Sans', system-ui, sans-serif;
+  letter-spacing: -.018em;
+  background: var(--ink);
+  color: var(--paper);
+  text-decoration: none;
+  text-align: center;
+  transition: background-color .25s, transform .3s var(--ease), box-shadow .3s;
+}
+:is(#work .project-actions, .project-page .actions) a svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  transition: transform .25s var(--ease);
+}
+:is(#work .project-actions, .project-page .actions) .code-link .github-mark {
+  width: 20px;
+  height: 20px;
+}
+#work .card .project-actions a:is(:hover,:focus-visible),
+html .project-page .actions .code-link:is(:hover,:focus-visible) {
+  background: var(--rust);
+  color: var(--paper);
+}
+@media (prefers-reduced-motion: no-preference) and (hover:hover) {
+  html:not([data-motion='off']) :is(.project-actions, .project-page .actions) a:hover svg:last-child {
+    transform: translate(2px,-2px);
+  }
+  html:not([data-motion='off']) #work .project-actions .case-link:hover svg { transform: translateX(3px) }
+}
+.project-page .hero { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5% }
+.project-page h1 { font-size: clamp(36px,4.4vw,60px); overflow-wrap: anywhere; text-wrap: balance }
+.project-page figure { background: var(--soft,#e9e7dc); padding: 0; border: 1px solid var(--line); border-radius: 18px }
+.project-page figure img { border-radius: 17px; aspect-ratio: 16 / 9; object-fit: contain; box-shadow: none }
+.project-page nav { gap: 22px }
+.project-page nav a:last-child { max-width: 58%; text-wrap: balance }
+.project-page section h2 { text-wrap: balance }
+.project-page section p { text-wrap: pretty }
+.project-page .hero p { text-wrap: pretty }
+@media (max-width: 840px) {
+  .project-page .hero { grid-template-columns: minmax(0,1fr); gap: 28px; padding: 34px 0 }
+  .project-page h1 { font-size: clamp(30px,8.5vw,48px) }
+}
+@media (max-width: 380px) {
+  #work .card .project-actions a, .project-page .code-link { font-size: 14px; padding-inline: 15px; gap: 6px }
+  .project-page .actions { gap: 14px }
+  .project-page dd { font-size: 16px }
+}

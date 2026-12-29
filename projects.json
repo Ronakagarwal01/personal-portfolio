@@ -1,0 +1,87 @@
+[
+  {
+    "slug": "youtube-rag-assistant",
+    "title": "YouTube RAG Assistant",
+    "repo": "Youtube_Rag_Assistant",
+    "topic": "Generative AI",
+    "cover": "youtube.webp",
+    "alt": "Video assistant interface with a question and an answer beside the player",
+    "summary": "Ask a question about a video. The assistant searches its transcript and uses four relevant passages to answer.",
+    "description": "Ronak Agarwal’s YouTube RAG assistant uses MiniLM, FAISS and Qwen to answer questions from video transcripts. Explore the retrieval pipeline and Python code.",
+    "intro": "I wanted to find out whether a long interview covered a particular topic without watching it from the beginning. I built a retrieval-augmented generation (RAG) assistant that searches the captions first.",
+    "facts": [["MiniLM","Text embeddings"],["4","Passages per question"],["Qwen 2.5","Answer model"]],
+    "sections": [
+      ["Search by meaning","I used MiniLM to represent passages from the English transcript as vectors. FAISS searches those vectors for passages related to the question, even when the wording differs."],
+      ["Answer from the video","LangChain passes the four closest passages and the question to Qwen2.5-7B-Instruct. I configured the assistant to acknowledge when the transcript provides too little information to answer."],
+      ["A question from the notebook","I asked whether the interview covered extraterrestrial life. The search found a discussion of the evidence we might expect to see, and the assistant summarized the speaker’s argument. This example shows why the retrieved passages matter."]
+    ]
+  },
+  {
+    "slug": "creditwise-loan-approval",
+    "title": "CreditWise Loan Approval",
+    "repo": "CreditWise---Loan-Approval-System",
+    "topic": "Binary classification",
+    "cover": "creditwise.svg",
+    "alt": "CreditWise F1 scores for logistic regression, Gaussian Naive Bayes and KNN",
+    "summary": "I compared three classifiers on past loan decisions. Logistic regression achieved 87% accuracy and the highest F1 score.",
+    "description": "Ronak Agarwal compares logistic regression, KNN and Gaussian Naive Bayes on 200 held-out loan applications using precision, recall and F1.",
+    "intro": "Which model best reproduces the approval decisions in a dataset of 1,000 loan applications? I compared three classifiers and examined which approvals each one missed.",
+    "facts": [["200","Test applications"],["87%","Best accuracy"],["0.79","Best approval F1"]],
+    "sections": [
+      ["Compare three classifiers","I trained logistic regression, K-nearest neighbors (KNN) and Gaussian Naive Bayes to predict recorded approval decisions. All three models faced the same 200 test applications."],
+      ["Test the effect of financial features","I tried a different representation of income, credit score and debt-to-income ratio. Logistic regression’s approval F1 rose from 0.777 to 0.790, and it identified two more approvals on the same split."],
+      ["Precision versus recall","Gaussian Naive Bayes led on precision at 80.4%. Logistic regression identified 49 of 61 recorded approvals and had the highest F1, ahead of Naive Bayes at 0.77 and KNN at 0.59."]
+    ]
+  },
+  {
+    "slug": "smartcart-customer-segmentation",
+    "title": "SmartCart Customer Segmentation",
+    "repo": "Smart-Cart-Ecommerce-Customer-Segmentation",
+    "topic": "Customer segmentation",
+    "cover": "smartcart.svg",
+    "alt": "Average spending by Ward cluster, from 165.70 in group 2 to 1,236.59 in group 1",
+    "summary": "I compared K-means and Ward clustering to find spending patterns among 2,236 online shoppers.",
+    "description": "Ronak Agarwal’s SmartCart project compares K-means and Ward hierarchical clustering across 2,236 e-commerce customers and profiles four shopping segments.",
+    "intro": "Do the most frequent website visitors also spend the most? I compared purchases, spending and website visits across four groups of e-commerce customers.",
+    "facts": [["2,236","Customers analyzed"],["3","PCA components"],["4","Customer segments"]],
+    "sections": [
+      ["Find patterns in shopping behavior","I used spending across six product categories, purchases by channel and customer history to describe each shopper. Principal component analysis (PCA) reduced the data to three dimensions so I could visualize the groups."],
+      ["Compare two clustering algorithms","I examined how well K-means separated customers at different cluster counts. I then compared four groups from K-means with four from Ward’s hierarchical clustering. I used the Ward groups for the final profiles."],
+      ["More visits didn’t mean more spending","Group 2 averaged 6.66 website visits per month and 165.70 in total spending per customer. Group 1 averaged only 3.58 visits but spent 1,236.59 per customer, about 7.5 times as much. The difference shows why I compared visits with actual purchases."]
+    ]
+  },
+  {
+    "slug": "employee-turnover-prediction",
+    "title": "Employee Turnover Prediction",
+    "repo": "Employee-Turnover-Prediction",
+    "topic": "Predictive modeling",
+    "cover": "turnover.svg",
+    "alt": "L1 logistic regression classified 235 of 270 test records correctly",
+    "summary": "I tested how regularization affected turnover predictions. L1 logistic regression correctly classified 235 of 270 test records.",
+    "description": "Ronak Agarwal compares logistic regression with L1 and L2 regularization for employee turnover, including accuracy and class-level F1 on 270 test records.",
+    "intro": "Does regularization improve predictions of employee turnover? I compared three logistic regression models and checked how well each identified employees who left.",
+    "facts": [["270","Test records"],["87.04%","Best accuracy"],["0.86","Turnover F1"]],
+    "sections": [
+      ["Establish a baseline","I used historical employee attributes such as monthly income, age and distance from home to predict turnover. The baseline logistic regression model classified 232 of 270 test records correctly."],
+      ["Compare L1 and L2","I compared the baseline with L1 and L2 logistic regression on the same test records. The L1 configuration reached 87.04% accuracy, compared with 85.93% for the baseline and 85.00% for the L2 configuration."],
+      ["Look at the employees who left","The test set included 125 turnover cases. The L1 model reached 0.88 precision and 0.83 recall for that group. Its F1 score rose to 0.86 from the baseline’s 0.84."]
+    ]
+  },
+  {
+    "slug": "house-price-prediction",
+    "title": "House Price Prediction",
+    "repo": "House-Price-Prediction",
+    "topic": "Regression",
+    "cover": "house-price.svg",
+    "alt": "Median recorded house sale price by construction decade",
+    "summary": "I estimated sale prices with linear regression and examined how missing sale records affected the evaluation.",
+    "description": "Explore Ronak Agarwal’s house price prediction baseline using linear regression, the property features it uses and the limitations of the evaluation data.",
+    "intro": "How closely can a linear model estimate sale prices using property characteristics? I built a baseline that relates price to lot size, construction year, condition and building type.",
+    "facts": [["2,919","Source records"],["1,460","Recorded prices"],["25%","Test split"]],
+    "sections": [
+      ["Model the sale price","I trained a multiple linear regression model on property characteristics, including lot area, zoning, building type and year of construction."],
+      ["Check the size of the errors","On the notebook’s test split, mean absolute error was about 30,558 and root mean squared error was about 40,034 in sale-price units. The larger second figure reflects how strongly big misses affect the result."],
+      ["What the data can support","Only 1,460 of the 2,919 source rows had a recorded sale price. The notebook filled the missing prices with the mean before the split, so some test targets were estimates. A stronger follow-up would evaluate only homes with recorded prices."]
+    ]
+  }
+]

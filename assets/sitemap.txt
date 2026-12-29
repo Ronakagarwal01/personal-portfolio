@@ -1,10 +1,9 @@
 https://ronakagarwal.tech/
 https://ronakagarwal.tech/projects/youtube-rag-assistant/
-https://ronakagarwal.tech/projects/house-price-prediction/
-https://ronakagarwal.tech/projects/movie-recommendation-system/
 https://ronakagarwal.tech/projects/creditwise-loan-approval/
+https://ronakagarwal.tech/projects/smartcart-customer-segmentation/
 https://ronakagarwal.tech/projects/employee-turnover-prediction/
+https://ronakagarwal.tech/projects/house-price-prediction/
 https://ronakagarwal.tech/hackathons/
 https://ronakagarwal.tech/notes/precision-recall/
 https://ronakagarwal.tech/notes/rag-retrieval/
-https://ronakagarwal.tech/projects/smartcart-customer-segmentation/

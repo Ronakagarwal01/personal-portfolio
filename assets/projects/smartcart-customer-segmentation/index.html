@@ -2,20 +2,115 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <style>
-      @view-transition {
-        navigation: auto;
-      }
-    </style>
+    <style>@view-transition { navigation: auto; }</style>
     <script src="/appearance.js?v=1"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>SmartCart Customer Segmentation | Ronak Agarwal</title>
-<meta name="description" content="Customer segmentation with K-means, Ward clustering, PCA and silhouette evaluation." />
-<link rel="canonical" href="https://ronakagarwal.tech/projects/smartcart-customer-segmentation/" />
-<link rel="icon" href="/favicon.png" />
-<meta property="og:title" content="SmartCart Customer Segmentation | Ronak Agarwal" />
-<meta property="og:image" content="https://ronakagarwal.tech/projects/smartcart-customer-segmentation/share.jpg" />
-<meta property="og:url" content="https://ronakagarwal.tech/projects/smartcart-customer-segmentation/" />
-<link rel="stylesheet" href="/projects/notes.css" />
-</head><body><header><a class="brand" href="/">RA<span>.</span></a><a href="/#work">← All projects</a></header>
-<main><article><div class="hero"><div><small>Python · scikit-learn · PCA</small><h1>SmartCart Customer Segmentation<span>.</span></h1><p>Encode and standardize customer features, then project them onto three PCA components. Compare K-means cluster counts with inertia and silhouette scores and contrast four-cluster K-means with Ward clustering.</p><div class="actions"><a class="button" href="https://github.com/Ronakagarwal01/Smart-Cart-Ecommerce-Customer-Segmentation">View code on GitHub ↗</a><a class="author" href="/#about">By Ronak Agarwal</a></div></div><figure><img src="/smartcart.svg" width="1152" height="648" alt="SmartCart Customer Segmentation project preview" /></figure></div><section><h2><small>01</small>Prepare customer features</h2><p>Read the CSV with pandas, one-hot encode categorical columns and standardize the feature matrix with StandardScaler.</p></section><section><h2><small>02</small>Reduce dimensions</h2><p>Fit PCA with three components and inspect explained variance. Plot the projection in three dimensions.</p></section><section><h2><small>03</small>Compare segments</h2><p>Evaluate K-means inertia for k=1–14 and silhouette scores for k=2–10. Compare four-cluster K-means with agglomerative clustering using Ward linkage and plot segment counts.</p></section><section><h2>About the author</h2><p><a href="/#about">Ronak Agarwal</a> is an AI/ML developer based in Jaipur.</p></section></article><nav><a href="/#contact">Contact Ronak</a><a href="/#work">All projects →</a></nav></main></body></html>
+    <title>SmartCart Customer Segmentation | Ronak Agarwal</title>
+    <meta name="description" content="Ronak Agarwal’s SmartCart project compares K-means and Ward hierarchical clustering across 2,236 e-commerce customers and profiles four shopping segments." />
+    <meta name="author" content="Ronak Agarwal" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://ronakagarwal.tech/projects/smartcart-customer-segmentation/" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 96x96 192x192" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Ronak Agarwal" />
+    <meta property="og:title" content="SmartCart Customer Segmentation | Ronak Agarwal" />
+    <meta property="og:description" content="Ronak Agarwal’s SmartCart project compares K-means and Ward hierarchical clustering across 2,236 e-commerce customers and profiles four shopping segments." />
+    <meta property="og:url" content="https://ronakagarwal.tech/projects/smartcart-customer-segmentation/" />
+    <meta property="og:image" content="https://ronakagarwal.tech/projects/smartcart-customer-segmentation/share.jpg?v=3" />
+    <meta property="og:image:alt" content="Average spending by Ward cluster, from 165.70 in group 2 to 1,236.59 in group 1" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SmartCart Customer Segmentation | Ronak Agarwal" />
+    <meta name="twitter:description" content="Ronak Agarwal’s SmartCart project compares K-means and Ward hierarchical clustering across 2,236 e-commerce customers and profiles four shopping segments." />
+    <meta name="twitter:image" content="https://ronakagarwal.tech/projects/smartcart-customer-segmentation/share.jpg?v=3" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "@id": "https://ronakagarwal.tech/projects/smartcart-customer-segmentation/#article",
+  "mainEntityOfPage": "https://ronakagarwal.tech/projects/smartcart-customer-segmentation/",
+  "url": "https://ronakagarwal.tech/projects/smartcart-customer-segmentation/",
+  "headline": "SmartCart Customer Segmentation",
+  "description": "Ronak Agarwal’s SmartCart project compares K-means and Ward hierarchical clustering across 2,236 e-commerce customers and profiles four shopping segments.",
+  "inLanguage": "en-IN",
+  "author": {
+    "@type": "Person",
+    "@id": "https://ronakagarwal.tech/#ronak-agarwal",
+    "name": "Ronak Agarwal",
+    "url": "https://ronakagarwal.tech/"
+  },
+  "image": "https://ronakagarwal.tech/projects/smartcart-customer-segmentation/share.jpg?v=3",
+  "articleSection": "Customer segmentation",
+  "isPartOf": {
+    "@id": "https://ronakagarwal.tech/#website"
+  },
+  "about": {
+    "@type": "SoftwareSourceCode",
+    "name": "SmartCart Customer Segmentation",
+    "programmingLanguage": "Python",
+    "codeRepository": "https://github.com/Ronakagarwal01/Smart-Cart-Ecommerce-Customer-Segmentation",
+    "author": {
+      "@type": "Person",
+      "@id": "https://ronakagarwal.tech/#ronak-agarwal",
+      "name": "Ronak Agarwal",
+      "url": "https://ronakagarwal.tech/"
+    }
+  }
+}
+    </script>
+    <link rel="preload" as="font" href="/dm-sans.woff2" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/projects/notes.css" />
+    <link rel="stylesheet" href="/experience.css?v=2" />
+    <link rel="stylesheet" href="/enhance.css?v=3" />
+    <script defer src="/experience.js?v=1"></script>
+    <script defer src="/measure.js"></script>
+  </head>
+  <body class="project-page">
+    <header>
+      <a class="brand" href="/" aria-label="Ronak Agarwal home">RA<span>.</span></a>
+      <a href="/#work">← All projects</a>
+    </header>
+    <main>
+      <article>
+        <div class="hero">
+          <div>
+            <small>Customer segmentation</small>
+            <h1>SmartCart Customer Segmentation<span>.</span></h1>
+            <p>Do the most frequent website visitors also spend the most? I compared purchases, spending and website visits across four groups of e-commerce customers.</p>
+            <div class="actions">
+              <a class="code-link" href="https://github.com/Ronakagarwal01/Smart-Cart-Ecommerce-Customer-Segmentation" target="_blank" rel="noopener noreferrer" aria-label="View code on GitHub for SmartCart Customer Segmentation (new tab)"><svg class="github-mark" aria-hidden="true" viewBox="0 0 496 512" fill="currentColor"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>View code on GitHub<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+              <a class="author" href="/#about">By Ronak Agarwal</a>
+            </div>
+          </div>
+          <figure>
+            <img src="/smartcart.svg" width="1152" height="648" fetchpriority="high" alt="Average spending by Ward cluster, from 165.70 in group 2 to 1,236.59 in group 1" />
+          </figure>
+        </div>
+        <dl>
+          <div><dt>Customers analyzed</dt><dd>2,236</dd></div>
+          <div><dt>PCA components</dt><dd>3</dd></div>
+          <div><dt>Customer segments</dt><dd>4</dd></div>
+        </dl>
+        <section>
+          <h2><small>01</small>Find patterns in shopping behavior</h2>
+          <p>I used spending across six product categories, purchases by channel and customer history to describe each shopper. Principal component analysis (PCA) reduced the data to three dimensions so I could visualize the groups.</p>
+        </section>
+        <section>
+          <h2><small>02</small>Compare two clustering algorithms</h2>
+          <p>I examined how well K-means separated customers at different cluster counts. I then compared four groups from K-means with four from Ward’s hierarchical clustering. I used the Ward groups for the final profiles.</p>
+        </section>
+        <section>
+          <h2><small>03</small>More visits didn’t mean more spending</h2>
+          <p>Group 2 averaged 6.66 website visits per month and 165.70 in total spending per customer. Group 1 averaged only 3.58 visits but spent 1,236.59 per customer, about 7.5 times as much. The difference shows why I compared visits with actual purchases.</p>
+        </section>
+      </article>
+      <nav aria-label="Project navigation">
+        <a href="/#work">← All projects</a>
+        <a href="/projects/employee-turnover-prediction/"><small>Next project</small>Employee Turnover Prediction →</a>
+      </nav>
+    </main>
+  </body>
+</html>

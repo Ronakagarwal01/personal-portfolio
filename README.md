@@ -12,9 +12,9 @@ I built this site to share my AI projects, internship experience and hackathon w
 | --- | --- | --- |
 | Generative AI | [YouTube RAG Assistant](https://github.com/Ronakagarwal01/Youtube_Rag_Assistant) | Answers questions using relevant passages from video transcripts. |
 | ML | [CreditWise Loan Approval](https://github.com/Ronakagarwal01/CreditWise---Loan-Approval-System) | Compares three binary classifiers using precision, recall and F1. |
+| Clustering | [SmartCart Customer Segmentation](https://github.com/Ronakagarwal01/Smart-Cart-Ecommerce-Customer-Segmentation) | Compares K-means and Ward clustering for 2,236 customers. |
 | ML | [Employee Turnover Prediction](https://github.com/Ronakagarwal01/Employee-Turnover-Prediction) | Compares logistic regression models on a held-out test set. |
 | ML | [House Price Prediction](https://github.com/Ronakagarwal01/House-Price-Prediction) | Estimates sale prices using linear regression on property features such as lot size, year built and condition. |
-| ML | [Movie Recommendation System](https://github.com/Ronakagarwal01/Movie-recommender-system) | Compares movie features using cosine similarity and displays matching posters. |
 
 ## Run locally
 
@@ -59,3 +59,5 @@ npx wrangler deploy --config wrangler.jsonc
 - To review daily counts in D1, run `SELECT day,event,total FROM activity ORDER BY day DESC,event;`. A résumé click measures intent. A contact acceptance records a provider response and does not confirm inbox delivery.
 - Visitors can enable Google Analytics in Analytics preferences. Forks should replace the measurement ID and production host in `assets/measure.js`.
 Run `node bundle-home.mjs` after editing homepage styles and increment the home.css version in assets/index.html.
+
+Edit `projects.json` and run `node build-projects.mjs` to refresh the cards, project count, detail pages, structured data and both sitemaps.

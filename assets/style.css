@@ -242,7 +242,7 @@ header .pill {
 }
 
 /* Hero and portrait */
-article {
+article:where(#intro) {
   display: grid;
   grid-template-columns: 48% 52%;
   align-items: center;
@@ -1549,7 +1549,7 @@ footer .social svg {
   #message .sender-row label + label {
     margin-top: 12px;
   }
-  article {
+  article:where(#intro) {
     min-height: auto;
     grid-template-columns: 50% 50%;
     padding-block: 55px;
@@ -1658,7 +1658,7 @@ footer .social svg {
     font-size: 14px;
     gap: 8px;
   }
-  article {
+  article:where(#intro) {
     display: flex;
     flex-direction: column-reverse;
     gap: 26px;
