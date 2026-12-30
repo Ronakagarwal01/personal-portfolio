@@ -3,22 +3,28 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://ronakagarwal.tech/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <image:image><image:loc>https://ronakagarwal.tech/portrait.webp</image:loc></image:image>
     <image:image><image:loc>https://ronakagarwal.tech/ronak.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://ronakagarwal.tech/projects/youtube-rag-assistant/</loc>
+    <lastmod>2026-12-30</lastmod>
     <image:image><image:loc>https://ronakagarwal.tech/youtube.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://ronakagarwal.tech/projects/creditwise-loan-approval/</loc>
+    <lastmod>2026-12-30</lastmod>
     <image:image><image:loc>https://ronakagarwal.tech/creditwise.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://ronakagarwal.tech/projects/smartcart-customer-segmentation/</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image><image:loc>https://ronakagarwal.tech/smartcart.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://ronakagarwal.tech/projects/employee-turnover-prediction/</loc>
+    <lastmod>2026-12-30</lastmod>
     <image:image><image:loc>https://ronakagarwal.tech/turnover.svg</image:loc></image:image>
   </url>
   <url>
@@ -33,8 +39,10 @@
   </url>
   <url>
     <loc>https://ronakagarwal.tech/notes/precision-recall/</loc>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://ronakagarwal.tech/notes/rag-retrieval/</loc>
+    <lastmod>2026-12-30</lastmod>
   </url>
 </urlset>

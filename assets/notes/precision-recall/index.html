@@ -9,17 +9,38 @@
     </style>
     <script src="/appearance.js?v=1"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>What 87% accuracy hides in a loan approval model | Ronak Agarwal</title>
-    <meta name="description" content="I compared two classifiers that were one correct prediction apart. Counting the errors showed why they behaved differently.">
+    <title>Precision and Recall in Loan Approval Models | Ronak Agarwal</title>
+    <meta name="description" content="Ronak Agarwal compares two loan approval models on 200 test cases. Learn how to calculate precision and recall from the decisions each model missed.">
+    <meta name="author" content="Ronak Agarwal">
+    <meta property="og:site_name" content="Ronak Agarwal">
     <link rel="canonical" href="https://ronakagarwal.tech/notes/precision-recall/">
     <link rel="icon" href="/favicon.png">
     <meta property="og:type" content="article">
-    <meta property="og:title" content="What 87% accuracy hides in a loan approval model">
+    <meta property="og:title" content="Precision and Recall in Loan Approval Models | Ronak Agarwal">
     <meta property="og:url" content="https://ronakagarwal.tech/notes/precision-recall/">
-    <meta property="og:description" content="I compared two classifiers that were one correct prediction apart. Counting the errors showed why they behaved differently.">
+    <meta property="og:description" content="Ronak Agarwal compares two loan approval models on 200 test cases. Learn how to calculate precision and recall from the decisions each model missed.">
     <meta property="og:image" content="https://ronakagarwal.tech/projects/creditwise-loan-approval/share.jpg">
     <meta name="twitter:card" content="summary_large_image">
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "What 87% accuracy hides in a loan approval model", "description": "I compared two classifiers that were one correct prediction apart. Counting the errors showed why they behaved differently.", "url": "https://ronakagarwal.tech/notes/precision-recall/", "image": "https://ronakagarwal.tech/projects/creditwise-loan-approval/share.jpg", "author": {"@type": "Person", "name": "Ronak Agarwal", "url": "https://ronakagarwal.tech/"}}</script>
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "What 87% accuracy hides in a loan approval model",
+  "description": "Ronak Agarwal compares two loan approval models on 200 test cases. Learn how to calculate precision and recall from the decisions each model missed.",
+  "url": "https://ronakagarwal.tech/notes/precision-recall/",
+  "image": "https://ronakagarwal.tech/projects/creditwise-loan-approval/share.jpg",
+  "author": {
+    "@type": "Person",
+    "name": "Ronak Agarwal",
+    "url": "https://ronakagarwal.tech/",
+    "@id": "https://ronakagarwal.tech/#ronak-agarwal"
+  },
+  "@id": "https://ronakagarwal.tech/notes/precision-recall/#article",
+  "isPartOf": {
+    "@id": "https://ronakagarwal.tech/#website"
+  },
+  "mainEntityOfPage": "https://ronakagarwal.tech/notes/precision-recall/",
+  "inLanguage": "en-IN"
+}</script>
     <link rel="stylesheet" href="/projects/notes.css">
     <link rel="stylesheet" href="/experience.css?v=2">
     <script defer src="/experience.js?v=1"></script>
@@ -28,7 +49,7 @@
   </head>
   <body>
     <header><a class="brand" href="/">RA<span>.</span></a><a href="/#work">← All projects</a></header>
-    <main><article><div style="padding:5vw 0"><small>ML notebook · <a href="/#about">Ronak Agarwal</a></small>
+    <main><article><div style="padding:5vw 0"><small>ML notebook · <a rel="author" class="author" href="/#about">Ronak Agarwal</a></small>
     <h1>What 87% accuracy hides in a loan approval model</h1><p>I compared two classifiers that were one correct prediction apart. Counting the errors showed why they behaved differently.</p></div><section><h2><small>01</small>Start with the decisions</h2><p>In my CreditWise test set, 61 of 200 applications were marked approved. A model that predicted a decline every time would get 139 decisions right, or 69.5% accuracy. It would miss all 61 approvals. That makes accuracy alone a poor guide to how well a model identifies approvals.</p></section>
 <section><h2><small>02</small>Rebuild the confusion matrix</h2><p>Logistic regression caught 49 approvals and missed 12. It predicted 14 approvals for applications marked declined, leaving 125 correctly predicted declines. Add 49 and 125, then divide by 200. That gives the 87% headline figure.</p></section>
 <section><h2><small>03</small>Ask two different questions</h2><p>How often was a predicted approval correct? Precision was 49 out of 63, or 77.8%. How many recorded approvals did the model catch? Recall was 49 out of 61, or 80.3%. The denominators explain why these scores differ even though both start with the same 49 cases.</p></section>

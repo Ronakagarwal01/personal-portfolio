@@ -1,6 +1,7 @@
 [
   {
     "slug": "youtube-rag-assistant",
+    "reading": ["rag-retrieval", "How I check whether the assistant retrieved the right passages"],
     "title": "YouTube RAG Assistant",
     "repo": "Youtube_Rag_Assistant",
     "topic": "Generative AI",
@@ -18,6 +19,7 @@
   },
   {
     "slug": "creditwise-loan-approval",
+    "reading": ["precision-recall", "How I calculated precision and recall for CreditWise"],
     "title": "CreditWise Loan Approval",
     "repo": "CreditWise---Loan-Approval-System",
     "topic": "Supervised learning",
@@ -52,19 +54,21 @@
   },
   {
     "slug": "employee-turnover-prediction",
+    "searchTitle": "Employee Turnover Prediction with Logistic Regression",
     "title": "Employee Turnover Prediction",
     "repo": "Employee-Turnover-Prediction",
     "topic": "Predictive modeling",
     "cover": "turnover.svg",
     "alt": "L1 logistic regression classified 235 of 270 test records correctly",
     "summary": "I tested how regularization affected turnover predictions. L1 logistic regression correctly classified 235 of 270 test records.",
-    "description": "Ronak Agarwal compares logistic regression with L1 and L2 regularization for employee turnover, including accuracy and class-level F1 on 270 test records.",
+    "description": "Ronak Agarwal’s Python project compares logistic regression, L1 and L2 for employee turnover prediction. See what 87% accuracy missed on 270 test records.",
     "intro": "Does regularization improve predictions of employee turnover? I compared three logistic regression models and checked how well each identified employees who left.",
     "facts": [["270","Test records"],["87.04%","Best accuracy"],["0.86","Turnover F1"]],
     "sections": [
       ["Establish a baseline","I used historical employee attributes such as monthly income, age and distance from home to predict turnover. The baseline logistic regression model classified 232 of 270 test records correctly."],
       ["Compare L1 and L2","I compared the baseline with L1 and L2 logistic regression on the same test records. The L1 configuration reached 87.04% accuracy, compared with 85.93% for the baseline and 85.00% for the L2 configuration."],
-      ["Look at the employees who left","The test set included 125 turnover cases. The L1 model reached 0.88 precision and 0.83 recall for that group. Its F1 score rose to 0.86 from the baseline’s 0.84."]
+      ["Which departures did the model miss?","Of the 125 employees who left, the L1 model identified 104 and missed 21. It also predicted that 14 employees would leave when they actually stayed. For the turnover class, precision was 0.88, recall was 0.83 and F1 was 0.86."],
+      ["How much did L1 help?","L1 made three more correct predictions than the baseline on the same 270 records. I would repeat the comparison on different splits before choosing a model. A few different cases in the test set could change which model comes out ahead."]
     ]
   },
   {

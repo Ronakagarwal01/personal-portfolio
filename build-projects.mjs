@@ -34,7 +34,7 @@ function card(p) {
 
 function page(p, next) {
   const url = site+path(p)
-  const title = esc(p.title)+' | Ronak Agarwal'
+  const title = esc(p.searchTitle || p.title)+' | Ronak Agarwal'
   const description = esc(p.description)
   const share = url+'share.jpg?v=3'
   const author = {'@type':'Person','@id':site+'/#ronak-agarwal', name:'Ronak Agarwal',url:site+'/'}
@@ -97,7 +97,7 @@ ${json(article)}
             <p>${esc(p.intro)}</p>
             <div class="actions">
               ${codeButton(p)}
-              <a class="author" href="/#about">By Ronak Agarwal</a>
+              <a class="author" rel="author" href="/#about">By Ronak Agarwal</a>
             </div>
           </div>
           <figure>
@@ -109,7 +109,8 @@ ${p.facts.map(([v,label])=>`          <div><dt>${esc(label)}</dt><dd>${esc(v)}</
         </dl>
 ${p.sections.map(([h,body],i)=>`        <section>
           <h2><small>${String(i+1).padStart(2,'0')}</small>${esc(h)}</h2>
-          <p>${esc(body)}</p>
+          <p>${esc(body)}${p.reading && i === p.sections.length - 1
+            ? ` <a class="author" href="/notes/${p.reading[0]}/">${esc(p.reading[1])} →</a>` : ''}</p>
         </section>`).join('\n')}
       </article>
       <nav aria-label="Project navigation">
@@ -127,6 +128,9 @@ const write = (file,text) => writeFileSync('assets/'+file,text)
 if (!projects.length || new Set(projects.map(p=>p.slug)).size !== projects.length) throw Error('Check project slugs')
 for (const p of projects) {
   if (!/^[a-z0-9-]+$/.test(p.slug) || !/^[\w.-]+$/.test(p.repo)) throw Error(p.slug)
+  if (p.reading && (!/^[a-z0-9-]+$/.test(p.reading[0]) || !existsSync('assets/notes/'+p.reading[0]+'/index.html'))) {
+    throw Error('Missing reading for '+p.slug)
+  }
   for (const asset of ['/'+p.cover,path(p)+'share.jpg']) {
     if (!existsSync('assets'+asset)) throw Error('Missing '+asset)
   }
@@ -149,8 +153,18 @@ ${links.map(link=>`              {"@id": "${site}${link}#article"}`).join(',\n')
             ]`)
 write('index.html',home)
 projects.forEach((p,i)=>write(path(p).slice(1)+'index.html',page(p,projects[(i+1)%projects.length])))
+// Change a date only when that page's content changes, never on every build.
+const lastModified = {
+  '/': '2026-12-30',
+  '/projects/youtube-rag-assistant/': '2026-12-30',
+  '/projects/creditwise-loan-approval/': '2026-12-30',
+  '/projects/employee-turnover-prediction/': '2026-12-30',
+  '/projects/smartcart-customer-segmentation/': '2026-12-29',
+  '/notes/precision-recall/': '2026-12-30',
+  '/notes/rag-retrieval/': '2026-12-30',
+}
 const urls = [
-  ['/', 'ronak.jpg'],
+  ['/', 'portrait.webp','ronak.jpg'],
   ...projects.map(p=>[path(p),p.cover]),
   ['/hackathons/', 'ace.jpg','tie.jpg','jec.jpg'],
   ['/notes/precision-recall/'], ['/notes/rag-retrieval/']
@@ -160,7 +174,7 @@ write('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${urls.map(([u,...images])=>`  <url>
-    <loc>${site}${u}</loc>
+    <loc>${site}${u}</loc>${lastModified[u] ? `\n    <lastmod>${lastModified[u]}</lastmod>` : ''}
 ${images.map(img=>`    <image:image><image:loc>${site}/${img}</image:loc></image:image>\n`).join('')}  </url>`).join('\n')}
 </urlset>
 `)

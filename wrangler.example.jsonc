@@ -9,6 +9,7 @@
     "run_worker_first": [
       "/",
       "/index.html",
+      "/Ronak_Agarwal.pdf",
       "/projects/*",
       "/hackathons*",
       "/favicon*",

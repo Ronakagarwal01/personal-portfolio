@@ -1,4 +1,5 @@
 import { fingerprintSalt } from './private-config.js'
+import { portfolioRedirect } from './pages/portfolio-url.js'
 
 async function notify(e, t) {
   const msg = 'New visit to Ronak Agarwal portfolio at ' + new Date(t).toISOString()
@@ -62,11 +63,9 @@ async function forwardContact([name, email, subject, message]) {
 
 export default {
   async fetch(req, e, ctx) {
+    const canonical = portfolioRedirect(req)
+    if (canonical) return canonical
     const url = new URL(req.url)
-    if (url.protocol === 'http:' && url.hostname === 'ronakagarwal.tech') {
-      url.protocol = 'https:'
-      return Response.redirect(url.href, 301)
-    }
     if (!url.pathname.startsWith('/api/')) {
       if (/^\/(?:wp-|xmlrpc\.php|\.git(?:\/|$)|\.env(?:\.|$)|.*\.php$)/i.test(url.pathname))
         return new Response(null, {status: 404, headers: {'Cache-Control': 'public, max-age=3600'}})
