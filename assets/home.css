@@ -3858,7 +3858,25 @@ html[data-motion='off']::view-transition-new(*) {
   width: 20px;
   height: 20px;
 }
-#work .card .project-actions a:is(:hover,:focus-visible),
+#work .card .project-actions .case-link {
+  background: var(--rust);
+  background: color-mix(in srgb, var(--rust) 65%, var(--orange));
+}
+#work .card .project-actions .case-link:is(:hover,:focus-visible) {
+  background: var(--ink);
+}
+#work .card .project-actions .code-link {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--control, #b8b7ad);
+}
+#work .project-actions .code-link svg:last-child {
+  color: var(--rust);
+}
+#work .card .project-actions .code-link:is(:hover,:focus-visible) {
+  background: var(--tint, #fff0e8);
+  box-shadow: inset 0 0 0 1px var(--rust);
+}
 html .project-page .actions .code-link:is(:hover,:focus-visible) {
   background: var(--rust);
   color: var(--paper);
